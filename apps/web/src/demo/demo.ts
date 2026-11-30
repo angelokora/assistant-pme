@@ -46,7 +46,7 @@ type DemoState = {
 const initial = {
   open: false,
   animations: true,
-  homeVariant: "a" as HomeVariant,
+  homeVariant: "c" as HomeVariant,
   menuVariant: "a" as MenuVariant,
   findVariant: "a" as FindVariant,
   mailInterrupted: false,

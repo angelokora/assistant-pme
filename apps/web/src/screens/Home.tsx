@@ -1,14 +1,13 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
-import { ArrowRight, ChevronUp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   Button,
   Card,
   DomainCard,
   Elephant,
   FindingCard,
-  Sheet,
   StepList,
   blockItem,
   blockList,
@@ -62,12 +61,11 @@ export function Home() {
   const openDetail = useDetail((s) => s.open);
 
   const [composerHandled, setComposerHandled] = useState(false);
-  const [sheetOpen, setSheetOpen] = useState(false);
   const clearComposerState = useCallback(() => setComposerHandled(true), []);
   const openComposer =
     !composerHandled && !!(location.state as { openComposer?: boolean } | null)?.openComposer;
-  const swipeStartY = useRef<number | null>(null);
   const composerRef = useRef<HomeComposerHandle>(null);
+  const unreadNotifications = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const presenceRadial = useRadialMic({
     enabled: menuB && variant === "c",
     onShortPress: () => composerRef.current?.listen(),
@@ -159,6 +157,12 @@ export function Home() {
   );
 
   if (variant === "c") {
+    const notifLine =
+      unreadNotifications > 0
+        ? unreadNotifications === 1
+          ? "1 notification vous attend"
+          : `${unreadNotifications} notifications vous attendent`
+        : null;
     return (
       <motion.main className={styles.presence} variants={blockList} initial="hidden" animate="shown">
         {menuB ? (
@@ -173,64 +177,29 @@ export function Home() {
             </button>
           </motion.div>
         ) : (
-          <motion.div
-            variants={blockItem}
-            className={styles.orb}
-            style={{ touchAction: "none" }}
-            onPointerDown={(e) => {
-              swipeStartY.current = e.clientY;
-            }}
-            onPointerUp={(e) => {
-              if (swipeStartY.current !== null && swipeStartY.current - e.clientY > 48) setSheetOpen(true);
-              swipeStartY.current = null;
-            }}
-            onPointerCancel={() => {
-              swipeStartY.current = null;
-            }}
-          >
+          <motion.div variants={blockItem} className={styles.orb}>
             <Elephant size={96} state="idle" />
           </motion.div>
         )}
         <motion.p variants={blockItem} className="eyebrow">
           {hello} · {dateLabel}
         </motion.p>
-        <motion.p variants={blockItem} className={["voice", styles.summary].join(" ")}>
-          <AnimatedMoneyText text={home?.summary ?? ""} />
-        </motion.p>
-        <motion.div variants={blockItem}>{suggestionChips}</motion.div>
         <motion.div variants={blockItem} className={styles.composerDock}>
           {composer}
         </motion.div>
-        <motion.button
-          variants={blockItem}
-          type="button"
-          className={styles.sheetCue}
-          onClick={() => setSheetOpen(true)}
-        >
-          <ChevronUp size={18} strokeWidth={1.75} /> Voir le reste
-        </motion.button>
-        <Sheet open={sheetOpen} onClose={() => setSheetOpen(false)} title="Aujourd'hui">
-          <AttentionList attention={attention} onOpen={openDetail} />
-          {activePlan && (
-            <PlanCard
-              plan={activePlan}
-              currentStepId={currentStep?.id}
-              onOpen={() => {
-                openDetail("plan", activePlan.id);
-                navigate(`/plans/${activePlan.id}`);
-              }}
-            />
-          )}
-          <FindingsList
-            findings={recentFindings}
-            contextLabel={contextLabel}
-            today={today}
-            onOpen={(id) => {
-              openDetail("finding", id);
-              navigate(`/finding/${id}`);
-            }}
-          />
-        </Sheet>
+        <motion.div variants={blockItem} className={styles.suggestionsQuiet}>
+          {suggestionChips}
+        </motion.div>
+        {notifLine ? (
+          <motion.button
+            variants={blockItem}
+            type="button"
+            className={styles.notifCue}
+            onClick={() => navigate("/notifications")}
+          >
+            {notifLine}
+          </motion.button>
+        ) : null}
       </motion.main>
     );
   }
@@ -303,7 +272,11 @@ export function Home() {
         <h2 id="attention-title" className={styles.sectionTitle}>
           À regarder aujourd'hui
         </h2>
-        <AttentionList attention={attention} onOpen={openDetail} />
+        <AttentionList
+          attention={attention}
+          onOpen={openDetail}
+          onGoNotifications={() => navigate("/notifications")}
+        />
       </motion.section>
 
       {activePlan && (
@@ -348,9 +321,12 @@ export function Home() {
 function AttentionList({
   attention,
   onOpen,
+  onGoNotifications,
 }: {
   attention: ReturnType<typeof useMemory.getState>["attention"];
   onOpen: (kind: "attention" | "finding" | "plan", id: string) => void;
+  /** Quand fourni : les alertes du jour mènent au centre de notifications. */
+  onGoNotifications?: () => void;
 }) {
   if (!attention.length) return <p className={styles.empty}>Rien d'urgent pour aujourd'hui.</p>;
   return (
@@ -360,6 +336,10 @@ function AttentionList({
           <Card
             interactive
             onClick={() => {
+              if (onGoNotifications) {
+                onGoNotifications();
+                return;
+              }
               if (a.kind === "finding" && a.findingId) onOpen("finding", a.findingId);
               else if (a.kind === "plan-step" && a.planId) onOpen("plan", a.planId);
               else onOpen("attention", a.id);

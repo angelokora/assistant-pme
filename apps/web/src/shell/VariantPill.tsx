@@ -24,8 +24,8 @@ export function VariantPill() {
   if (isFrameMode() || !desktop || !show) return null;
 
   const onHome = location.pathname === "/";
-  const onSearch = location.pathname.startsWith("/recherche");
-  if (!onHome && !onSearch) return null;
+  const onCompanySearch = location.pathname === "/entreprise";
+  if (!onHome && !onCompanySearch) return null;
 
   const paramV = params.get("v");
   const currentHome: HomeVariant =
@@ -59,7 +59,7 @@ export function VariantPill() {
           onChange={(v) => setMenuVariant(v as MenuVariant)}
         />
       )}
-      {onSearch && (
+      {onCompanySearch && (
         <Segment
           label="Retrouver"
           options={[
@@ -69,7 +69,7 @@ export function VariantPill() {
           value={(params.get("find") === "a" || params.get("find") === "b" ? params.get("find") : findVariant) as FindVariant}
           onChange={(v) => {
             setFindVariant(v as FindVariant);
-            navigate(`/recherche?find=${v}`);
+            navigate(`/entreprise?find=${v}`);
           }}
         />
       )}

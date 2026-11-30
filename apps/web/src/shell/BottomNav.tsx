@@ -10,7 +10,7 @@ type Props = {
   hideComposer?: boolean;
 };
 
-/** Barre basse mobile (variante A) : 4 destinations + composer au centre. */
+/** Barre basse mobile (variante A) : destinations + composer au centre. */
 export function BottomNav({ active, hideComposer }: Props) {
   const navigate = useNavigate();
   const left = DESTINATIONS.slice(0, 2);

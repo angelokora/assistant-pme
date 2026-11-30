@@ -22,7 +22,7 @@ Le prototype imite le futur produit : **un modèle produit des données structur
                                      └──────────┬───────────┘
                                                 │ lue par
                                                 ▼
-                          Accueil, Mon entreprise, Plans, Recherche
+                          Accueil, Mon entreprise, Plans
 ```
 
 Quand on branchera un vrai modèle, seul le moteur change : il recevra les blocs d'un agent au lieu d'un fichier. Le schéma des blocs (`docs/BLOCKS.md`) est le contrat entre les deux.
@@ -56,7 +56,7 @@ assistant-pme/
             ├── blocks/            un rendu par type de bloc + BlockRenderer
             ├── engine/            moteur de scénario, types, effets
             ├── memory/            store zustand + sélecteurs
-            ├── screens/           Accueil, Mon entreprise, Sujet, Plans, Sources, Recherche
+            ├── screens/           Accueil, Mon entreprise, Sujet, Plans, Documents
             ├── scenarios/         JSON des scénarios + données initiales
             └── demo/              panneau démo (variantes, reset, animations)
 ```
@@ -200,18 +200,17 @@ type EleaDocument = {
 
 Effets associés : `{ kind: "document", document }` (création ou fusion par `id`) et `{ kind: "update-document", documentId, patch }` (rattachement, détachement). Le scénario `add-document` joue le dépôt, la lecture, les « Noté dans… » puis le choix du sujet. La page `/documents` (liste, filtres type, source, sujet, période) et la page d'un sujet rattachent ou détachent via `patchDocument`.
 
-Les écrans Accueil, Mon entreprise, sujet traité, Plans et Recherche **ne lisent que la mémoire**. Ils n'ont aucune donnée en dur.
+Les écrans Accueil, Mon entreprise, sujet traité, Plans et Documents **ne lisent que la mémoire**. Ils n'ont aucune donnée en dur. La recherche est locale à chaque section (Mon entreprise, Plans, Documents, page d'un sujet).
 
 ## 5. Navigation et mise en page
 
-Pas de liste de conversations. Quatre destinations, plus une porte d'entrée toujours visible :
+Pas de liste de conversations. Trois destinations, plus une porte d'entrée toujours visible :
 
 | Destination | Contenu |
 | --- | --- |
 | **Aujourd'hui** | Accueil hors besoin : ce qui demande attention, plan en cours, derniers findings, suggestions |
-| **Mon entreprise** | Les domaines métier, puis l'accès aux documents ; les sujets se voient dans chaque domaine |
-| **Plans** | Les plans en cours et terminés, avec leurs étapes |
-| **Recherche** | Retrouver n'importe quel finding (texte ou voix) |
+| **Mon entreprise** | Les domaines métier, documents, et recherche locale (domaines, sujets, constats, documents) |
+| **Plans** | Les plans en cours et terminés, avec leurs étapes et une recherche locale |
 | **Demander** (composer) | La porte d'entrée unique : voix, texte, dépôt de document |
 
 Un **besoin en cours** s'ouvre par-dessus la navigation (feuille plein écran sur mobile, colonne centrale sur ordinateur). Fermer un besoin le range : ses findings restent dans la mémoire, et il est rouvrable depuis le finding.
@@ -249,7 +248,7 @@ Quand `planId` est posé (choix de plan), le moteur enrichit automatiquement les
 
 **Auth déjà faite.** Si l'étape attend un `await.kind === "auth"` et que `account.created` est vrai en mémoire (compte créé plus tôt, p.ex. au connecteur), le moteur saute l'étape sans afficher le bloc.
 
-Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/domaine/:domainId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/recherche`, `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante Recherche (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
+Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/domaine/:domainId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/recherche` (redirige vers `/entreprise`), `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante de recherche Mon entreprise (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
 
 ## 6. Mouvement
 

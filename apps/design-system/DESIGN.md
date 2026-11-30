@@ -134,8 +134,10 @@ Ligne du centre de notifications (#51) : icône selon le type (alerte, point du 
 
 ## 9. Variantes à comparer
 
-- **Accueil** : A / B / C (`?v=`)
-- **Menu** : A barre basse, B radial
+Par défaut (#52) : **accueil C** (Présence) et **menu A** (barre basse). Le panneau démo reste prioritaire.
+
+- **Accueil** : A / B / C (`?v=`) — C est épuré (éléphant, salutation, parole, jetons discrets, ligne notifications)
+- **Menu** : A barre basse, B radial (Notifications à la place de Recherche)
 - **Retrouver (Mon entreprise)** : A liste groupée, B tuiles par domaine
 
 Le détail est dans les tickets correspondants.

@@ -196,17 +196,46 @@
   font-size: var(--text-sm);
 }
 
-.sheetCue {
-  display: inline-flex;
-  align-items: center;
+.suggestionsQuiet .suggestions {
+  justify-content: center;
   gap: var(--space-1);
-  margin-top: var(--space-4);
+}
+
+.suggestionsQuiet .suggestion {
+  padding: 4px var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  background: transparent;
+  border-color: transparent;
+}
+
+.suggestionsQuiet .suggestion:hover {
+  color: var(--color-action-text);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.notifCue {
+  margin-top: var(--space-2);
+  padding: 0;
   border: 0;
   background: transparent;
   color: var(--color-text-muted);
   font: inherit;
   font-size: var(--text-sm);
   cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notifCue:hover {
+  color: var(--color-action-text);
+}
+
+.notifCue:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
 }
 
 .empty {

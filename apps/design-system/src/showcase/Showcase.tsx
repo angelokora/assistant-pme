@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Briefcase, Mic, Target, User, Wallet } from "lucide-react";
+import { Briefcase, Handshake, Mic, Scale, Users, Wallet } from "lucide-react";
 import {
   ActionDock, AnswerCard, Avatar, Button, Callout, Chip, ChoiceCard, ChoiceGroup, ConfidenceBadge, DateField, DeviceFrame, DimensionCard, DocumentCard, DropZone, Elephant, FileTile, FindingCard, Gauge, IconButton, NotedTag, Orb, ProviderLogo, Sheet, Skeleton, StepList, ToastProvider, TranscriptText, Waveform, useToast,
   type ElephantState, type ProviderId, type StepItem, type StepStatus,
@@ -194,10 +194,11 @@ function ShowcaseInner() {
           <div style={{ width: 200 }}><Gauge value={progress} status={progress >= 1 ? "enough" : "active"} /></div>
         </div>
         <div className={styles.dims}>
-          <DimensionCard id="a" label="Mon activité" icon={<Briefcase size={18} />} tone="icy" summary="Bureau d'études, 18 salariés" progress={0.4} status="active" />
-          <DimensionCard id="f" label="Mes finances" icon={<Wallet size={18} />} tone="teal" summary="Charges connues" progress={progress} status={progress >= 1 ? "enough" : "active"} pulseKey={pulse} />
-          <DimensionCard id="p" label="Mon profil" icon={<User size={18} />} tone="cherry" summary="À découvrir" progress={0.02} status="todo" />
-          <DimensionCard id="t" label="Mes priorités" icon={<Target size={18} />} tone="bronze" summary="2 sujets identifiés" progress={0.3} status="active" compact />
+          <DimensionCard id="finances" label="Finances" icon={<Wallet size={18} />} tone="teal" summary="Charges connues" progress={progress} status={progress >= 1 ? "enough" : "active"} pulseKey={pulse} />
+          <DimensionCard id="commercial" label="Commercial" icon={<Handshake size={18} />} tone="bronze" summary="Taux marchés publics" progress={0.4} status="active" />
+          <DimensionCard id="team" label="Équipe" icon={<Users size={18} />} tone="icy" summary="14 en production" progress={0.55} status="active" />
+          <DimensionCard id="projects" label="Affaires" icon={<Briefcase size={18} />} tone="cherry" summary="Bouguenais déficitaire" progress={0.45} status="active" />
+          <DimensionCard id="legal" label="Juridique et administratif" icon={<Scale size={18} />} tone="ink" summary="Bail et RC pro" progress={0.3} status="todo" compact />
         </div>
         <div style={{ maxWidth: 520, display: "grid", gap: 12 }}>
           <NotedTag targetLabel="Mes finances" text={`Charges : 115${NNBSP}000${NBSP}€ par mois`} confidence="estimated" editable />
@@ -362,7 +363,7 @@ function ShowcaseInner() {
             ]}
             recommendation="Faites valider le calcul par votre expert-comptable."
             sources={[{ label: "Facture sous-traitance structure Atelier Gaudin.pdf", detail: "Dossier « Affaires 2026 »" }]}
-            savedTo={{ label: "Mon activité" }}
+            savedTo={{ label: "Équipe" }}
           />
         </div>
       </section>

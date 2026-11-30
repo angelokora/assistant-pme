@@ -42,6 +42,7 @@
 .teal { background: var(--teal-100); color: var(--teal-600); }
 .cherry { background: var(--cherry-100); color: var(--cherry-500); }
 .bronze { background: var(--bronze-150); color: var(--bronze-700); }
+.ink { background: var(--ink-100); color: var(--ink-700); }
 .chevron { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--color-bg); color: var(--color-text-muted); }
 
 .titleRow { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-2); row-gap: 0; }

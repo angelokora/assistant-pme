@@ -20,7 +20,7 @@ export function AnswerBlockView({ block }: BlockProps<AnswerBlockType>) {
           ? {
               label: block.savedTo.label,
               onClick: () => {
-                const dest = block.savedTo!.subjectId ?? block.savedTo!.dimensionId;
+                const dest = block.savedTo!.subjectId ?? block.savedTo!.domainId;
                 navigate(dest ? `/sujet/${dest}` : "/entreprise");
               },
             }

@@ -2,7 +2,7 @@ import { create } from "zustand";
 
 export type Flight = {
   id: string;
-  targetKind: "dimension";
+  targetKind: "domain";
   targetId: string;
   from: DOMRect;
   to: DOMRect;
@@ -21,9 +21,9 @@ export const useFlights = create<FlightState>((set) => ({
   done: (id) => set((s) => ({ flights: s.flights.filter((x) => x.id !== id) })),
 }));
 
-/** Cible visible pour l'envol : carte de dimension, ou secours « Mon entreprise ». */
-export function findTarget(_kind: "dimension", id: string): HTMLElement | null {
-  const els = Array.from(document.querySelectorAll<HTMLElement>(`[data-dimension-target="${id}"]`));
+/** Cible visible pour l'envol : carte de domain, ou secours « Mon entreprise ». */
+export function findTarget(_kind: "domain", id: string): HTMLElement | null {
+  const els = Array.from(document.querySelectorAll<HTMLElement>(`[data-domain-target="${id}"]`));
   const visible = els.filter((el) => {
     const r = el.getBoundingClientRect();
     return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight;

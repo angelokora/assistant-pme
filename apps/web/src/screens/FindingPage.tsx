@@ -21,11 +21,11 @@ export function FindingPage() {
   const open = useDetail((s) => s.open);
   const finding = useMemory((s) => s.findings.find((f) => f.id === findingId));
   const subject = useMemory((s) => s.subjects.find((t) => t.id === finding?.subjectId));
-  const dimension = useMemory((s) => s.dimensions.find((d) => d.id === finding?.dimensionId));
+  const domain = useMemory((s) => s.domains.find((d) => d.id === finding?.domainId));
   const findings = useMemory((s) => s.findings);
   const count = subject
     ? findings.filter((f) => f.subjectId === subject.id).length
-    : findings.filter((f) => f.dimensionId === finding?.dimensionId).length;
+    : findings.filter((f) => f.domainId === finding?.domainId).length;
 
   useEffect(() => {
     if (!findingId || !finding) return;
@@ -43,7 +43,7 @@ export function FindingPage() {
     );
   }
 
-  const backLabel = subject?.title ?? dimension?.label ?? "Mon entreprise";
+  const backLabel = subject?.title ?? domain?.label ?? "Mon entreprise";
   const backTo = subject ? `/sujet/${subject.id}` : "/entreprise";
 
   if (!desktop) {

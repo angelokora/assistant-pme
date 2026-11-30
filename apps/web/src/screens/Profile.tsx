@@ -13,6 +13,7 @@ export function Profile() {
   const owner = useMemory((s) => s.owner);
   const company = useMemory((s) => s.company);
   const account = useMemory((s) => s.account);
+  const workStyle = useMemory((s) => s.workStyle);
   const patchOwner = useMemory((s) => s.patchOwner);
   const patchCompany = useMemory((s) => s.patchCompany);
   const reset = useMemory((s) => s.reset);
@@ -107,6 +108,20 @@ export function Profile() {
       <motion.div variants={blockItem}>
         <CompanySources />
       </motion.div>
+
+      <motion.section variants={blockItem} className={styles.card} aria-labelledby="workstyle-title">
+        <h2 id="workstyle-title" className={styles.sectionTitle}>
+          Votre façon de travailler
+        </h2>
+        {workStyle?.summary ? (
+          <>
+            <p className={styles.workSummary}>{workStyle.summary}</p>
+            {workStyle.detail ? <p className={styles.workDetail}>{workStyle.detail}</p> : null}
+          </>
+        ) : (
+          <p className={styles.workEmpty}>Pas encore renseignée. Éléa la notera au fil des échanges.</p>
+        )}
+      </motion.section>
 
       <motion.section variants={blockItem} className={styles.prefs} aria-labelledby="prefs-title">
         <h2 id="prefs-title" className={styles.sectionTitle}>

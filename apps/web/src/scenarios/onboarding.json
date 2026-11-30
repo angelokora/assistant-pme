@@ -399,10 +399,10 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 0.7,
           "status": "active",
-          "summary": "Charges connues, heures à préciser"
+          "summary": "Charges connues, heures à préciser",
+          "domainId": "finances"
         },
         {
           "kind": "subject",
@@ -417,7 +417,8 @@
               "onboarding"
             ],
             "planIds": [],
-            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent."
+            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent.",
+            "domainId": "projects"
           }
         },
         {
@@ -431,8 +432,8 @@
             "origin": "{{provider}}",
             "confidence": "estimated",
             "scenarioId": "onboarding",
-            "dimensionId": "finances",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "finances"
           }
         }
       ],
@@ -487,9 +488,9 @@
           "id": "exm-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Charges : 115 000 € par mois",
           "confidence": "estimated",
@@ -503,10 +504,10 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 0.7,
           "status": "active",
-          "summary": "Charges connues, heures à préciser"
+          "summary": "Charges connues, heures à préciser",
+          "domainId": "finances"
         },
         {
           "kind": "subject",
@@ -521,7 +522,8 @@
               "onboarding"
             ],
             "planIds": [],
-            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent."
+            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent.",
+            "domainId": "projects"
           }
         },
         {
@@ -535,8 +537,8 @@
             "origin": "{{provider}}",
             "confidence": "estimated",
             "scenarioId": "onboarding",
-            "dimensionId": "finances",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "finances"
           }
         }
       ],
@@ -591,9 +593,9 @@
           "id": "exm-noted-soft",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Charges : 115 000 € par mois",
           "confidence": "estimated",
@@ -607,10 +609,10 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 0.7,
           "status": "active",
-          "summary": "Charges connues, heures à préciser"
+          "summary": "Charges connues, heures à préciser",
+          "domainId": "finances"
         },
         {
           "kind": "subject",
@@ -625,7 +627,8 @@
               "onboarding"
             ],
             "planIds": [],
-            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent."
+            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent.",
+            "domainId": "projects"
           }
         },
         {
@@ -639,8 +642,8 @@
             "origin": "upload",
             "confidence": "estimated",
             "scenarioId": "onboarding",
-            "dimensionId": "finances",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "finances"
           }
         }
       ],
@@ -695,9 +698,9 @@
           "id": "exu-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Charges : 115 000 € par mois",
           "confidence": "estimated",
@@ -736,17 +739,17 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "activity",
           "to": 0.4,
           "status": "active",
-          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes"
+          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
+          "domainId": "team"
         },
         {
           "kind": "progress",
-          "dimensionId": "priorities",
           "to": 0.3,
           "summary": "2 sujets identifiés",
-          "status": "active"
+          "status": "active",
+          "domainId": "projects"
         }
       ],
       "blocks": [
@@ -754,9 +757,9 @@
           "id": "sfn-noted-1",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "activity",
-            "label": "Mon activité"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
           "editable": true
@@ -765,9 +768,9 @@
           "id": "sfn-noted-2",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "priorities",
-            "label": "Mes priorités"
+            "kind": "domain",
+            "id": "projects",
+            "label": "Affaires"
           },
           "text": "Savoir quelles affaires sont rentables ; être payé plus vite par les collectivités",
           "editable": true
@@ -822,10 +825,10 @@
         },
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 0.7,
           "status": "active",
-          "summary": "Charges confirmées, heures à préciser"
+          "summary": "Charges confirmées, heures à préciser",
+          "domainId": "finances"
         }
       ],
       "blocks": [
@@ -833,9 +836,9 @@
           "id": "ccd-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Charges confirmées : 115 000 € par mois",
           "editable": true
@@ -873,17 +876,17 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "activity",
           "to": 0.4,
           "status": "active",
-          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes"
+          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
+          "domainId": "team"
         },
         {
           "kind": "progress",
-          "dimensionId": "priorities",
           "to": 0.3,
           "summary": "2 sujets identifiés",
-          "status": "active"
+          "status": "active",
+          "domainId": "projects"
         }
       ],
       "blocks": [
@@ -891,9 +894,9 @@
           "id": "fn-noted-1",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "activity",
-            "label": "Mon activité"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
           "editable": true
@@ -902,23 +905,24 @@
           "id": "fn-noted-2",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "priorities",
-            "label": "Mes priorités"
+            "kind": "domain",
+            "id": "projects",
+            "label": "Affaires"
           },
           "text": "Savoir quelles affaires sont rentables ; être payé plus vite par les collectivités",
           "editable": true
         },
         {
           "id": "fn-dims",
-          "type": "dimensions",
+          "type": "domains",
           "title": "Approfondissons",
           "subtitle": "Quelques précisions pour bien vous conseiller",
-          "dimensionIds": [
-            "activity",
+          "domainIds": [
             "finances",
-            "profile",
-            "priorities"
+            "commercial",
+            "team",
+            "projects",
+            "legal"
           ]
         }
       ],
@@ -1007,10 +1011,10 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 0.6,
           "status": "active",
-          "summary": "Charges connues, heures à préciser"
+          "summary": "Charges connues, heures à préciser",
+          "domainId": "finances"
         },
         {
           "kind": "subject",
@@ -1025,7 +1029,8 @@
               "onboarding"
             ],
             "planIds": [],
-            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent."
+            "summary": "Charges et heures en cours de collecte pour savoir quelles affaires gagnent de l'argent.",
+            "domainId": "projects"
           }
         },
         {
@@ -1039,8 +1044,8 @@
             "origin": "conversation",
             "confidence": "estimated",
             "scenarioId": "onboarding",
-            "dimensionId": "finances",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "finances"
           }
         }
       ],
@@ -1049,9 +1054,9 @@
           "id": "chn-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Charges : 115 000 € par mois",
           "confidence": "estimated",
@@ -1090,17 +1095,17 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 1,
           "status": "enough",
-          "summary": "Suffisant pour avancer"
+          "summary": "Suffisant pour avancer",
+          "domainId": "finances"
         },
         {
           "kind": "progress",
-          "dimensionId": "profile",
           "to": 0.1,
           "status": "active",
-          "summary": "Premières questions"
+          "summary": "Premières questions",
+          "domainId": "team"
         },
         {
           "kind": "finding",
@@ -1113,8 +1118,8 @@
             "origin": "conversation",
             "confidence": "confirmed",
             "scenarioId": "onboarding",
-            "dimensionId": "activity",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "team"
           }
         }
       ],
@@ -1123,9 +1128,9 @@
           "id": "hn-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "activity",
-            "label": "Mon activité"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Heures facturables : 1 960 h par mois (14 × 140 h)",
           "editable": true
@@ -1138,17 +1143,17 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "finances",
           "to": 1,
           "status": "enough",
-          "summary": "Suffisant pour avancer"
+          "summary": "Suffisant pour avancer",
+          "domainId": "finances"
         },
         {
           "kind": "progress",
-          "dimensionId": "profile",
           "to": 0.1,
           "status": "active",
-          "summary": "Premières questions"
+          "summary": "Premières questions",
+          "domainId": "team"
         },
         {
           "kind": "finding",
@@ -1161,8 +1166,8 @@
             "origin": "conversation",
             "confidence": "to-check",
             "scenarioId": "onboarding",
-            "dimensionId": "activity",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "team"
           }
         }
       ],
@@ -1171,9 +1176,9 @@
           "id": "hu-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "activity",
-            "label": "Mon activité"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Heures facturables : à vérifier",
           "confidence": "to-check",
@@ -1220,17 +1225,35 @@
       "delayMs": 600,
       "effects": [
         {
-          "kind": "progress",
-          "dimensionId": "profile",
-          "to": 0.5,
-          "status": "enough",
-          "summary": "Études le matin, gestion le soir"
+          "kind": "work-style",
+          "summary": "Études le matin, réunions l'après-midi, gestion le soir"
         },
         {
           "kind": "progress",
-          "dimensionId": "activity",
+          "to": 0.5,
+          "status": "enough",
+          "summary": "Études le matin, gestion le soir",
+          "domainId": "team"
+        },
+        {
+          "kind": "progress",
           "to": 0.6,
-          "status": "enough"
+          "status": "enough",
+          "domainId": "team"
+        },
+        {
+          "kind": "finding",
+          "finding": {
+            "id": "f-profil-journees",
+            "type": "fact",
+            "title": "Journées : études le matin, réunions l'après-midi, gestion le soir",
+            "summary": "Thomas fait encore des études le matin. L'après-midi : réunions de chantier et offres. La gestion se fait le soir.",
+            "createdAt": "2026-11-25T10:48:00",
+            "origin": "conversation",
+            "confidence": "confirmed",
+            "scenarioId": "onboarding",
+            "domainId": "team"
+          }
         }
       ],
       "blocks": [
@@ -1238,9 +1261,9 @@
           "id": "pn-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "profile",
-            "label": "Mon profil"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Études le matin, réunions l'après-midi, gestion le soir",
           "editable": true
@@ -1252,17 +1275,21 @@
       "delayMs": 500,
       "effects": [
         {
-          "kind": "progress",
-          "dimensionId": "profile",
-          "to": 0.5,
-          "status": "enough",
-          "summary": "Organisation à préciser"
+          "kind": "work-style",
+          "summary": "Organisation des journées à préciser"
         },
         {
           "kind": "progress",
-          "dimensionId": "activity",
+          "to": 0.5,
+          "status": "enough",
+          "summary": "Organisation à préciser",
+          "domainId": "team"
+        },
+        {
+          "kind": "progress",
           "to": 0.6,
-          "status": "enough"
+          "status": "enough",
+          "domainId": "team"
         },
         {
           "kind": "finding",
@@ -1275,7 +1302,7 @@
             "origin": "conversation",
             "confidence": "to-check",
             "scenarioId": "onboarding",
-            "dimensionId": "profile"
+            "domainId": "team"
           }
         }
       ],
@@ -1284,9 +1311,9 @@
           "id": "pu-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "profile",
-            "label": "Mon profil"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Organisation des journées : à vérifier",
           "confidence": "to-check",
@@ -1299,17 +1326,21 @@
       "delayMs": 200,
       "effects": [
         {
-          "kind": "progress",
-          "dimensionId": "profile",
-          "to": 0.5,
-          "status": "enough",
-          "summary": "Question reportée"
+          "kind": "work-style",
+          "summary": "Organisation des journées non renseignée"
         },
         {
           "kind": "progress",
-          "dimensionId": "activity",
+          "to": 0.5,
+          "status": "enough",
+          "summary": "Question reportée",
+          "domainId": "team"
+        },
+        {
+          "kind": "progress",
           "to": 0.6,
-          "status": "enough"
+          "status": "enough",
+          "domainId": "team"
         }
       ],
       "blocks": [],
@@ -1347,10 +1378,10 @@
       "effects": [
         {
           "kind": "progress",
-          "dimensionId": "priorities",
           "to": 0.7,
           "status": "active",
-          "summary": "2 priorités proposées"
+          "summary": "2 priorités proposées",
+          "domainId": "projects"
         }
       ],
       "blocks": [
@@ -1669,10 +1700,10 @@
         },
         {
           "kind": "progress",
-          "dimensionId": "priorities",
           "to": 0.9,
           "status": "enough",
-          "summary": "1 plan en cours"
+          "summary": "1 plan en cours",
+          "domainId": "projects"
         },
         {
           "kind": "finding",
@@ -1685,8 +1716,8 @@
             "origin": "conversation",
             "confidence": "confirmed",
             "scenarioId": "onboarding",
-            "dimensionId": "priorities",
-            "subjectId": "rentabilite-affaire"
+            "subjectId": "rentabilite-affaire",
+            "domainId": "projects"
           }
         }
       ],

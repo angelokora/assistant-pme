@@ -6,7 +6,7 @@ import { useGauges, useMemory } from "../memory/store";
 import { findTarget, useFlights } from "./flight/flights";
 import type { BlockProps } from "./BlockRenderer";
 
-/** « Noté dans… » : à l'apparition, une pastille s'envole vers la dimension. */
+/** « Noté dans… » : à l'apparition, une pastille s'envole vers la domain. */
 export function NotedBlockView({ block }: BlockProps<NotedBlock>) {
   const ref = useRef<HTMLDivElement>(null);
   const launch = useFlights((s) => s.launch);
@@ -28,7 +28,7 @@ export function NotedBlockView({ block }: BlockProps<NotedBlock>) {
           to: target.getBoundingClientRect(),
           label: block.target.label,
         });
-      } else if (targetKind === "dimension") {
+      } else if (targetKind === "domain") {
         useGauges.getState().land(targetId);
       }
     }, 750);

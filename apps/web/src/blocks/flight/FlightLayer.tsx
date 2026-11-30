@@ -6,7 +6,7 @@ import { useGauges } from "../../memory/store";
 import styles from "./FlightLayer.module.css";
 
 /**
- * Animation signature : une pastille « Noté » quitte l'étiquette et rejoint la carte de sa dimension,
+ * Animation signature : une pastille « Noté » quitte l'étiquette et rejoint la carte de sa domain,
  * puis la jauge se remplit (DESIGN.md, section 5).
  */
 export function FlightLayer() {
@@ -32,7 +32,7 @@ export function FlightLayer() {
             exit={{ opacity: 0, scale: 0.3, transition: { duration: 0.2 } }}
             transition={{ ...spring.travel, duration: 0.9, type: "tween", ease: [0.5, 0, 0.2, 1], times: [0, 0.45, 1] }}
             onAnimationComplete={() => {
-              if (f.targetKind === "dimension") land(f.targetId);
+              if (f.targetKind === "domain") land(f.targetId);
               done(f.id);
             }}
           >

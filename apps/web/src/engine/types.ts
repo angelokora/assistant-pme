@@ -18,8 +18,8 @@ export type QuestionBlock = Base<"question"> & {
   attachments?: ("document" | "photo")[];
 };
 export type NotedBlock = Base<"noted"> & {
-  /** Toujours une dimension : « Noté dans Mes finances ». */
-  target: { kind: "dimension"; id: string; label: string };
+  /** Toujours un domaine : « Noté dans Finances ». */
+  target: { kind: "domain"; id: string; label: string };
   text: string;
   confidence?: Confidence;
   editable?: boolean;
@@ -29,7 +29,7 @@ export type NotedBlock = Base<"noted"> & {
   subjectId?: string;
 };
 export type CalloutBlock = Base<"callout"> & { tone: "info" | "memory" | "warning" | "success"; title?: string; text: string };
-export type DimensionsBlock = Base<"dimensions"> & { title?: string; subtitle?: string; compact?: boolean; dimensionIds: string[] };
+export type DomainsBlock = Base<"domains"> & { title?: string; subtitle?: string; compact?: boolean; domainIds: string[] };
 export type AnalysisBlock = Base<"analysis"> & { title: string; steps: { id: string; label: string; durationMs: number }[] };
 export type ChoiceBlock = Base<"choice"> & {
   title: string;
@@ -92,7 +92,7 @@ export type AnswerBlock = Base<"answer"> & {
   keyPoints?: string[];
   recommendation?: string;
   sources?: { label: string; detail?: string }[];
-  savedTo?: { subjectId?: string; dimensionId?: string; label: string };
+  savedTo?: { subjectId?: string; domainId?: string; label: string };
   /** Badge de confiance affiché sur la fiche (sinon lu depuis le finding lié). */
   confidence?: Confidence;
 };
@@ -118,29 +118,30 @@ export type AuthBlock = Base<"auth"> & {
 };
 
 export type Block =
-  | LeadBlock | QuestionBlock | NotedBlock | CalloutBlock | DimensionsBlock | AnalysisBlock | ChoiceBlock
+  | LeadBlock | QuestionBlock | NotedBlock | CalloutBlock | DomainsBlock | AnalysisBlock | ChoiceBlock
   | PlanBlock | FormBlock | ConnectorBlock | UploadBlock | ExtractionBlock | AnswerBlock | FindingRefBlock
   | SuggestionsBlock | AuthBlock;
 
 // ---------- Mémoire ----------
-export type DimensionStatus = "todo" | "active" | "enough";
-/** Question qu'Éléa aimerait poser pour enrichir une dimension. */
-export type DimensionGap = {
+export type DomainStatus = "todo" | "active" | "enough";
+/** Question qu'Éléa aimerait poser pour enrichir un domaine. */
+export type DomainGap = {
   id: string;
   question: string;
   /** Besoin à lancer si l'utilisateur accepte. */
   scenarioId?: string;
 };
-export type Dimension = {
+export type DomainTone = "icy" | "teal" | "cherry" | "bronze" | "ink";
+export type Domain = {
   id: string;
   label: string;
   icon: string;
-  tone: "icy" | "teal" | "cherry" | "bronze";
+  tone: DomainTone;
   progress: number;
-  status: DimensionStatus;
+  status: DomainStatus;
   summary: string;
   /** Une ou deux questions « Ce qui manque » (données, pas du code). */
-  gaps?: DimensionGap[];
+  gaps?: DomainGap[];
 };
 /** Statut d'un sujet traité (problématique travaillée avec Éléa). */
 export type SubjectStatus = "active" | "paused" | "resolved";
@@ -150,6 +151,8 @@ export type Subject = {
   title: string;
   icon: string;
   status: SubjectStatus;
+  /** Domaine métier auquel appartient le sujet. */
+  domainId: string;
   openedAt: string;
   lastExchangeAt: string;
   scenarioIds: string[];
@@ -160,8 +163,8 @@ export type Subject = {
 export type Finding = {
   id: string;
   type: "answer" | "fact" | "decision" | "plan" | "document" | "action";
-  /** Dimension obligatoire (Mon activité, Mes finances…). */
-  dimensionId: string;
+  /** Domaine métier obligatoire (Finances, Commercial…). */
+  domainId: string;
   /** Sujet traité, s'il y a lieu. */
   subjectId?: string;
   title: string;
@@ -229,7 +232,7 @@ export type Memory = {
   today: string;
   company: { name: string; sector: string; city: string; employees: number | null; since: string | null };
   owner: { firstName: string; lastName: string };
-  dimensions: Dimension[];
+  domains: Domain[];
   subjects: Subject[];
   findings: Finding[];
   documents: EleaDocument[];
@@ -237,13 +240,16 @@ export type Memory = {
   plans: Plan[];
   attention: Attention[];
   account: { created: boolean; method?: "google" | "apple" | "email" };
+  /** Façon de travailler du dirigeant (affichée dans Profil). */
+  workStyle?: { summary: string; detail?: string } | null;
   /** Accueil quotidien (preset returning). Absent au premier lancement. */
   home?: HomeContent;
 };
 
 // ---------- Effets ----------
 export type Effect =
-  | { kind: "progress"; dimensionId: string; to: number; status?: DimensionStatus; summary?: string }
+  | { kind: "progress"; domainId: string; to: number; status?: DomainStatus; summary?: string }
+  | { kind: "work-style"; summary: string; detail?: string }
   | { kind: "finding"; finding: Finding }
   | { kind: "update-finding"; findingId: string; patch: Partial<Finding> }
   | { kind: "document"; document: EleaDocument }

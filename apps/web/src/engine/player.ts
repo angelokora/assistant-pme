@@ -246,15 +246,15 @@ function applyStepEffects(step: Step, vars: StepVars) {
   if (!step.effects?.length) return;
   const effects = interpolateVars(step.effects, enrichPlanVars(vars));
   const gauges = useGauges.getState();
-  const dims = useMemory.getState().dimensions;
+  const dims = useMemory.getState().domains;
   for (const e of effects) {
-    if (e.kind === "progress" && gauges.shown[e.dimensionId] === undefined) {
-      gauges.shown[e.dimensionId] = dims.find((d) => d.id === e.dimensionId)?.progress ?? 0;
+    if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
+      gauges.shown[e.domainId] = dims.find((d) => d.id === e.domainId)?.progress ?? 0;
     }
   }
   useGauges.setState({ shown: { ...gauges.shown } });
   useMemory.getState().apply(effects);
-  for (const e of effects) if (e.kind === "progress") useGauges.getState().sync(e.dimensionId);
+  for (const e of effects) if (e.kind === "progress") useGauges.getState().sync(e.domainId);
 }
 
 export const usePlayer = create<PlayerState>((set, get) => {
@@ -282,15 +282,15 @@ export const usePlayer = create<PlayerState>((set, get) => {
     if (step.effects?.length) {
       const effects = interpolateVars(step.effects, vars);
       const gauges = useGauges.getState();
-      const dims = useMemory.getState().dimensions;
+      const dims = useMemory.getState().domains;
       for (const e of effects) {
-        if (e.kind === "progress" && gauges.shown[e.dimensionId] === undefined) {
-          gauges.shown[e.dimensionId] = dims.find((d) => d.id === e.dimensionId)?.progress ?? 0;
+        if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
+          gauges.shown[e.domainId] = dims.find((d) => d.id === e.domainId)?.progress ?? 0;
         }
       }
       useGauges.setState({ shown: { ...gauges.shown } });
       useMemory.getState().apply(effects);
-      for (const e of effects) if (e.kind === "progress") setTimeout(() => useGauges.getState().sync(e.dimensionId), 2600);
+      for (const e of effects) if (e.kind === "progress") setTimeout(() => useGauges.getState().sync(e.domainId), 2600);
     }
 
     const blocks = interpolateVars(step.blocks, vars);

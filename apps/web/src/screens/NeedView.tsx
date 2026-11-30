@@ -8,7 +8,7 @@ import { presetFor, SCENARIOS } from "../engine/scenarios";
 import { useMemory } from "../memory/store";
 import { useComposerContext } from "../shell/composerContext";
 import { BlockRenderer } from "../blocks/BlockRenderer";
-import { DimensionGrid } from "../blocks/DimensionsBlock";
+import { DomainGrid } from "../blocks/DomainsBlock";
 import { useStrip } from "../blocks/strip";
 import { Composer } from "../composer/Composer";
 import { EleaLogo } from "../demo/EleaLogo";
@@ -197,7 +197,7 @@ export function NeedView() {
               exit={{ opacity: 0, y: -10 }}
               transition={spring.gentle}
             >
-              <DimensionGrid ids={strip.ids} compact />
+              <DomainGrid ids={strip.ids} compact />
             </motion.div>
           )}
         </AnimatePresence>

@@ -128,7 +128,7 @@ export function Search() {
       }))
       .filter((g) => g.items.length > 0);
     if (orphans.length) {
-      groups.push({ id: "_dimension", title: "Autres constats", icon: "briefcase", items: orphans });
+      groups.push({ id: "_domain", title: "Autres constats", icon: "briefcase", items: orphans });
     }
     return groups;
   }, [matched, subjects]);

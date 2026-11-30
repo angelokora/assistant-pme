@@ -7,7 +7,7 @@ type MemoryState = Memory & {
   preset: PresetId;
   reset: (preset: PresetId) => void;
   apply: (effects: Effect[]) => void;
-  /** Correction manuelle d'un finding ou d'une dimension (exigence : pouvoir rectifier la mémoire). */
+  /** Correction manuelle d'un finding ou d'un domaine (exigence : pouvoir rectifier la mémoire). */
   patchFinding: (id: string, patch: Partial<Memory["findings"][number]>) => void;
   /** Retire un finding (et l'attention liée). Renvoie le snapshot pour annuler. */
   removeFinding: (id: string) => { finding: Memory["findings"][number]; attention: Memory["attention"] } | null;
@@ -34,11 +34,16 @@ function reduce(m: Memory, e: Effect): Memory {
     case "progress":
       return {
         ...m,
-        dimensions: m.dimensions.map((d) =>
-          d.id === e.dimensionId
+        domains: m.domains.map((d) =>
+          d.id === e.domainId
             ? { ...d, progress: Math.max(d.progress, e.to), status: e.status ?? d.status, summary: e.summary ?? d.summary }
             : d,
         ),
+      };
+    case "work-style":
+      return {
+        ...m,
+        workStyle: { summary: e.summary, detail: e.detail ?? m.workStyle?.detail },
       };
     case "finding": {
       const exists = m.findings.some((f) => f.id === e.finding.id);
@@ -195,7 +200,7 @@ export const useMemory = create<MemoryState>()(
     }),
     {
       name: "elea-memory",
-      version: 4,
+      version: 5,
       migrate: () => clone(PRESETS["first-visit"]),
     },
   ),
@@ -208,8 +213,8 @@ export const useMemory = create<MemoryState>()(
 type GaugeState = {
   shown: Record<string, number>;
   pulses: Record<string, number>;
-  land: (dimensionId: string) => void;
-  sync: (dimensionId: string) => void;
+  land: (domainId: string) => void;
+  sync: (domainId: string) => void;
 };
 
 export const useGauges = create<GaugeState>((set) => ({
@@ -217,8 +222,8 @@ export const useGauges = create<GaugeState>((set) => ({
   pulses: {},
   land: (id) =>
     set((s) => ({
-      shown: { ...s.shown, [id]: useMemory.getState().dimensions.find((d) => d.id === id)?.progress ?? 0 },
+      shown: { ...s.shown, [id]: useMemory.getState().domains.find((d) => d.id === id)?.progress ?? 0 },
       pulses: { ...s.pulses, [id]: (s.pulses[id] ?? 0) + 1 },
     })),
-  sync: (id) => set((s) => ({ shown: { ...s.shown, [id]: useMemory.getState().dimensions.find((d) => d.id === id)?.progress ?? 0 } })),
+  sync: (id) => set((s) => ({ shown: { ...s.shown, [id]: useMemory.getState().domains.find((d) => d.id === id)?.progress ?? 0 } })),
 }));

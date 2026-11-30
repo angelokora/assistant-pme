@@ -64,7 +64,7 @@ export function FindingDetail({ finding, showTitle = true }: Props) {
   const close = useDetail((s) => s.close);
   const today = useMemory((s) => s.today);
   const subject = useMemory((s) => s.subjects.find((t) => t.id === finding.subjectId));
-  const dimension = useMemory((s) => s.dimensions.find((d) => d.id === finding.dimensionId));
+  const domain = useMemory((s) => s.domains.find((d) => d.id === finding.domainId));
   const patchFinding = useMemory((s) => s.patchFinding);
   const removeFinding = useMemory((s) => s.removeFinding);
   const restoreFinding = useMemory((s) => s.restoreFinding);
@@ -243,10 +243,10 @@ export function FindingDetail({ finding, showTitle = true }: Props) {
             <time dateTime={finding.createdAt}>{formatRelativeDate(finding.createdAt, today)}</time>
           </dd>
         </div>
-        {dimension && (
+        {domain && (
           <div>
-            <dt>Dimension</dt>
-            <dd>{dimension.label}</dd>
+            <dt>Domain</dt>
+            <dd>{domain.label}</dd>
           </div>
         )}
         {subject && (

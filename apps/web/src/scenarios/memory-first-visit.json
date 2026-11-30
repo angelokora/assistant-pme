@@ -10,20 +10,10 @@
     "firstName": "Thomas",
     "lastName": "Morel"
   },
-  "dimensions": [
-    {
-      "id": "activity",
-      "label": "Mon activité",
-      "icon": "briefcase",
-      "tone": "icy",
-      "progress": 0.05,
-      "status": "todo",
-      "summary": "À découvrir",
-      "gaps": []
-    },
+  "domains": [
     {
       "id": "finances",
-      "label": "Mes finances",
+      "label": "Finances",
       "icon": "wallet",
       "tone": "teal",
       "progress": 0.05,
@@ -32,9 +22,29 @@
       "gaps": []
     },
     {
-      "id": "profile",
-      "label": "Mon profil",
-      "icon": "user",
+      "id": "commercial",
+      "label": "Commercial",
+      "icon": "handshake",
+      "tone": "bronze",
+      "progress": 0.02,
+      "status": "todo",
+      "summary": "À découvrir",
+      "gaps": []
+    },
+    {
+      "id": "team",
+      "label": "Équipe",
+      "icon": "users",
+      "tone": "icy",
+      "progress": 0.05,
+      "status": "todo",
+      "summary": "À découvrir",
+      "gaps": []
+    },
+    {
+      "id": "projects",
+      "label": "Affaires",
+      "icon": "briefcase",
       "tone": "cherry",
       "progress": 0.02,
       "status": "todo",
@@ -42,10 +52,10 @@
       "gaps": []
     },
     {
-      "id": "priorities",
-      "label": "Mes priorités",
-      "icon": "target",
-      "tone": "bronze",
+      "id": "legal",
+      "label": "Juridique et administratif",
+      "icon": "scale",
+      "tone": "ink",
       "progress": 0.02,
       "status": "todo",
       "summary": "À découvrir",
@@ -61,5 +71,6 @@
     "created": false
   },
   "today": "2026-11-25",
-  "attention": []
+  "attention": [],
+  "workStyle": null
 }

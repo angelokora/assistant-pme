@@ -25,6 +25,8 @@ type MemoryState = Memory & {
   patchSubject: (id: string, patch: Partial<Memory["subjects"][number]>) => void;
   patchOwner: (patch: Partial<Memory["owner"]>) => void;
   patchCompany: (patch: Partial<Memory["company"]>) => void;
+  markNotificationRead: (id: string) => void;
+  markAllNotificationsRead: () => void;
 };
 
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -114,6 +116,13 @@ function reduce(m: Memory, e: Effect): Memory {
       };
     case "remove-attention":
       return { ...m, attention: m.attention.filter((a) => a.id !== e.attentionId) };
+    case "update-notification":
+      return {
+        ...m,
+        notifications: m.notifications.map((n) => (n.id === e.notificationId ? { ...n, ...e.patch } : n)),
+      };
+    case "remove-notification":
+      return { ...m, notifications: m.notifications.filter((n) => n.id !== e.notificationId) };
   }
 }
 
@@ -178,7 +187,8 @@ export const useMemory = create<MemoryState>()(
             };
           });
           const attention = s.attention.filter((a) => !(a.kind === "plan-step" && a.planId === planId && a.stepId === stepId));
-          return { plans, attention };
+          const notifications = s.notifications.filter((n) => !(n.planId === planId && n.stepId === stepId));
+          return { plans, attention, notifications };
         }),
       setSourceStatus: (sourceId, status, patch) =>
         set((s) => ({
@@ -199,10 +209,22 @@ export const useMemory = create<MemoryState>()(
         set((s) => ({ subjects: s.subjects.map((sub) => (sub.id === id ? { ...sub, ...patch } : sub)) })),
       patchOwner: (patch) => set((s) => ({ owner: { ...s.owner, ...patch } })),
       patchCompany: (patch) => set((s) => ({ company: { ...s.company, ...patch } })),
+      markNotificationRead: (id) =>
+        set((s) => ({
+          notifications: s.notifications.map((n) =>
+            n.id === id && n.status === "unread" ? { ...n, status: "read" as const } : n,
+          ),
+        })),
+      markAllNotificationsRead: () =>
+        set((s) => ({
+          notifications: s.notifications.map((n) =>
+            n.status === "unread" ? { ...n, status: "read" as const } : n,
+          ),
+        })),
     }),
     {
       name: "elea-memory",
-      version: 5,
+      version: 6,
       migrate: () => clone(PRESETS["first-visit"]),
     },
   ),

@@ -28,6 +28,11 @@ export { ActionDock } from "./ui/ActionDock/ActionDock";
 export { DropZone, type DropZoneAccept } from "./ui/DropZone/DropZone";
 export { FileTile } from "./ui/FileTile/FileTile";
 export { FindingCard, type FindingType, type FindingOrigin } from "./ui/FindingCard/FindingCard";
+export {
+  Notification,
+  type NotificationKind,
+  type NotificationStatus,
+} from "./ui/Notification/Notification";
 export { DocumentCard, type DocumentOrigin } from "./ui/DocumentCard/DocumentCard";
 export { AnswerCard, type AnswerSection, type AnswerSource } from "./ui/AnswerCard/AnswerCard";
 export {

@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronUp } from "lucide-react";
 import { Elephant, spring } from "@elea/ds";
 import { useDemo } from "../demo/demo";
+import { useMemory } from "../memory/store";
 import { DESTINATIONS, type DestinationId } from "./destinations";
 import { fanOffset, layoutRadialFan } from "./radialLayout";
 import { useRadialHost } from "./radialHost";
@@ -21,6 +22,7 @@ type AnchorBox = { x: number; y: number; rect: DOMRect };
 /** Variante B : arc de navigation ancré sur l'orbe micro (ou orbe de secours). */
 export function RadialMenu({ active, needsFallbackOrb }: Props) {
   const navigate = useNavigate();
+  const unread = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const open = useRadialHost((s) => s.open);
   const setOpen = useRadialHost((s) => s.setOpen);
   const anchor = useRadialHost((s) => s.anchor);
@@ -128,7 +130,11 @@ export function RadialMenu({ active, needsFallbackOrb }: Props) {
                 type="button"
                 className={[styles.dest, active === d.id && styles.destActive].filter(Boolean).join(" ")}
                 style={{ left: anchorBox.x + offset.x, top: anchorBox.y + offset.y }}
-                aria-label={d.label}
+                aria-label={
+                  d.id === "notifications" && unread > 0
+                    ? `${d.label}, ${unread} non lue${unread > 1 ? "s" : ""}`
+                    : d.label
+                }
                 initial={{ opacity: 0, scale: 0.6, x: -offset.x, y: -offset.y }}
                 animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
                 exit={{ opacity: 0, scale: 0.5, x: -offset.x * 0.3, y: -offset.y * 0.3 }}
@@ -138,7 +144,12 @@ export function RadialMenu({ active, needsFallbackOrb }: Props) {
                   setOpen(false);
                 }}
               >
-                <Icon size={20} strokeWidth={1.75} aria-hidden />
+                <span className={styles.destIcon}>
+                  <Icon size={20} strokeWidth={1.75} aria-hidden />
+                  {d.id === "notifications" && unread > 0 ? (
+                    <span className={styles.badge}>{unread > 9 ? "9+" : unread}</span>
+                  ) : null}
+                </span>
                 <span>{d.menuLabel}</span>
               </motion.button>
             );

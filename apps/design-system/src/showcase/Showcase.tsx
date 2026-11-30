@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Briefcase, Handshake, Mic, Scale, Users, Wallet } from "lucide-react";
+import { AlertTriangle, Briefcase, CalendarClock, FileSearch, Handshake, ListChecks, Mic, Scale, Users, Wallet } from "lucide-react";
 import {
-  ActionDock, AnswerCard, Avatar, Button, Callout, Chip, ChoiceCard, ChoiceGroup, ConfidenceBadge, DateField, DeviceFrame, DomainCard, DocumentCard, DropZone, Elephant, FileTile, FindingCard, Gauge, IconButton, NotedTag, Orb, ProviderLogo, Sheet, Skeleton, StepList, ToastProvider, TranscriptText, Waveform, useToast,
+  ActionDock, AnswerCard, Avatar, Button, Callout, Chip, ChoiceCard, ChoiceGroup, ConfidenceBadge, DateField, DeviceFrame, DomainCard, DocumentCard, DropZone, Elephant, FileTile, FindingCard, Gauge, IconButton, NotedTag, Notification, Orb, ProviderLogo, Sheet, Skeleton, StepList, ToastProvider, TranscriptText, Waveform, useToast,
   type ElephantState, type ProviderId, type StepItem, type StepStatus,
 } from "../index";
 import { NBSP, NNBSP } from "../format";
@@ -401,6 +401,51 @@ function ShowcaseInner() {
             origin="gmail"
             confidence="to-check"
             summary="La situation n° 3 est échue depuis 38 jours."
+          />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.h2}>Notification</h2>
+        <p className="muted">États non lue, lue, réglée.</p>
+        <div style={{ maxWidth: 420, display: "grid", gap: 12 }}>
+          <Notification
+            kind="alert"
+            status="unread"
+            title={`Mairie de Rezé : situation n° 3 échue depuis 38 jours`}
+            body={`18${NNBSP}400${NBSP}€ encore attendus.`}
+            timeLabel="8 h"
+            contextLabel="Finances"
+            icon={<AlertTriangle size={18} strokeWidth={1.75} />}
+            actionLabel="Préparer une relance"
+            onAction={() => toast.show("Relance")}
+          />
+          <Notification
+            kind="plan-reminder"
+            status="read"
+            title="Étape à faire avant le 14 déc."
+            body="Repérer les affaires déficitaires."
+            timeLabel="14 déc."
+            contextLabel="Plans"
+            icon={<ListChecks size={18} strokeWidth={1.75} />}
+          />
+          <Notification
+            kind="deadline"
+            status="settled"
+            title="Renouvellement de l'assurance RC pro"
+            body="Échéance le 1er février."
+            timeLabel="5 déc."
+            contextLabel="Juridique et administratif"
+            icon={<CalendarClock size={18} strokeWidth={1.75} />}
+          />
+          <Notification
+            kind="source"
+            status="read"
+            title="J'ai trouvé 2 nouvelles factures dans Gmail"
+            body="Elles attendent dans Documents."
+            timeLabel="13 déc."
+            contextLabel="Documents"
+            icon={<FileSearch size={18} strokeWidth={1.75} />}
           />
         </div>
       </section>

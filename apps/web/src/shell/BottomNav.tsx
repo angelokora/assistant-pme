@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
 import { Elephant, spring } from "@elea/ds";
+import { useMemory } from "../memory/store";
 import { DESTINATIONS, type DestinationId } from "./destinations";
 import styles from "./BottomNav.module.css";
 
@@ -13,6 +14,7 @@ type Props = {
 /** Barre basse mobile (variante A) : destinations + composer au centre. */
 export function BottomNav({ active, hideComposer }: Props) {
   const navigate = useNavigate();
+  const unread = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const left = DESTINATIONS.slice(0, 2);
   const right = DESTINATIONS.slice(2);
 
@@ -22,7 +24,14 @@ export function BottomNav({ active, hideComposer }: Props) {
       aria-label="Navigation principale"
     >
       {left.map((d) => (
-        <NavItem key={d.id} to={d.path} label={d.label} icon={d.icon} active={active === d.id} />
+        <NavItem
+          key={d.id}
+          to={d.path}
+          label={d.label}
+          icon={d.icon}
+          active={active === d.id}
+          badge={d.id === "notifications" ? unread : 0}
+        />
       ))}
       {!hideComposer && (
         <button
@@ -35,7 +44,14 @@ export function BottomNav({ active, hideComposer }: Props) {
         </button>
       )}
       {right.map((d) => (
-        <NavItem key={d.id} to={d.path} label={d.label} icon={d.icon} active={active === d.id} />
+        <NavItem
+          key={d.id}
+          to={d.path}
+          label={d.label}
+          icon={d.icon}
+          active={active === d.id}
+          badge={d.id === "notifications" ? unread : 0}
+        />
       ))}
     </nav>
   );
@@ -46,11 +62,13 @@ function NavItem({
   label,
   icon: Icon,
   active,
+  badge = 0,
 }: {
   to: string;
   label: string;
   icon: (typeof DESTINATIONS)[number]["icon"];
   active: boolean;
+  badge?: number;
 }) {
   const topicFallback = to === "/entreprise";
   return (
@@ -59,10 +77,12 @@ function NavItem({
       data-subject-fallback={topicFallback ? "" : undefined}
       className={[styles.item, active && styles.itemActive].filter(Boolean).join(" ")}
       end={to === "/"}
+      aria-label={badge > 0 ? `${label}, ${badge} non lue${badge > 1 ? "s" : ""}` : undefined}
     >
       <span className={styles.iconWrap}>
         {active && <motion.span layoutId="nav-active" className={styles.activePip} transition={spring.snappy} />}
         <Icon size={22} strokeWidth={1.75} aria-hidden />
+        {badge > 0 ? <span className={styles.badge}>{badge > 9 ? "9+" : badge}</span> : null}
       </span>
       <span className={styles.label}>{label}</span>
     </NavLink>

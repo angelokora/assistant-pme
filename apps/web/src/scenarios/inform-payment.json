@@ -35,6 +35,15 @@
         {
           "kind": "remove-attention",
           "attentionId": "a2"
+        },
+        {
+          "kind": "update-notification",
+          "notificationId": "n-reze",
+          "patch": {
+            "status": "settled",
+            "title": "Mairie de Rezé : situation n° 3 réglée",
+            "body": "18 400 € reçus le 16 décembre."
+          }
         }
       ],
       "blocks": [

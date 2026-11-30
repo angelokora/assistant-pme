@@ -74,6 +74,21 @@
   z-index: 1;
 }
 
+.badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-presence);
+  color: var(--color-on-presence);
+  font-size: 11px;
+  font-weight: var(--weight-semibold);
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
 .topicsTitle {
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);

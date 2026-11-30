@@ -468,6 +468,77 @@
       "due": "2027-02-01"
     }
   ],
+  "notifications": [
+    {
+      "id": "n-monday",
+      "kind": "monday",
+      "status": "unread",
+      "title": "Votre point du lundi est prêt",
+      "body": "Marge moyenne 19 %. L'affaire Bouguenais est en perte.",
+      "createdAt": "2026-12-16T08:00:00",
+      "domainId": "projects",
+      "planId": "p-rentabilite",
+      "target": { "kind": "plan", "planId": "p-rentabilite" }
+    },
+    {
+      "id": "n-reze",
+      "kind": "alert",
+      "status": "unread",
+      "title": "Mairie de Rezé : situation n° 3 échue depuis 38 jours",
+      "body": "18 400 € encore attendus.",
+      "createdAt": "2026-12-16T07:40:00",
+      "domainId": "finances",
+      "findingId": "f-reze",
+      "subjectId": "retards-collectivites",
+      "target": { "kind": "finding", "findingId": "f-reze" },
+      "actionLabel": "Préparer une relance",
+      "actionTarget": { "kind": "composer" }
+    },
+    {
+      "id": "n-bouguenais",
+      "kind": "alert",
+      "status": "unread",
+      "title": "Affaire Bouguenais : 120 % des heures prévues consommées",
+      "body": "Les heures dépassent le budget prévu sur cette affaire.",
+      "createdAt": "2026-12-16T07:10:00",
+      "domainId": "projects",
+      "subjectId": "rentabilite-affaire",
+      "findingId": "f-bouguenais",
+      "target": { "kind": "subject", "subjectId": "rentabilite-affaire" }
+    },
+    {
+      "id": "n-step",
+      "kind": "plan-reminder",
+      "status": "read",
+      "title": "Étape à faire avant le 14 déc. : repérer les affaires déficitaires",
+      "body": "Première affaire repérée : Bouguenais. On regarde les autres.",
+      "createdAt": "2026-12-14T10:00:00",
+      "domainId": "projects",
+      "planId": "p-rentabilite",
+      "stepId": "s4",
+      "target": { "kind": "plan", "planId": "p-rentabilite" }
+    },
+    {
+      "id": "n-gmail",
+      "kind": "source",
+      "status": "read",
+      "title": "J'ai trouvé 2 nouvelles factures dans Gmail",
+      "body": "Elles attendent dans Documents.",
+      "createdAt": "2026-12-13T16:20:00",
+      "target": { "kind": "documents" }
+    },
+    {
+      "id": "n-rc-pro",
+      "kind": "deadline",
+      "status": "read",
+      "title": "Renouvellement de l'assurance RC pro le 1er février",
+      "body": "Un bon moment pour demander une offre concurrente.",
+      "createdAt": "2026-12-05T09:00:00",
+      "domainId": "legal",
+      "findingId": "f-rc-pro",
+      "target": { "kind": "finding", "findingId": "f-rc-pro" }
+    }
+  ],
   "account": {
     "created": true,
     "method": "google"

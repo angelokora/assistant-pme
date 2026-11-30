@@ -71,6 +71,10 @@
   text-underline-offset: 3px;
 }
 
+.switchCentered {
+  align-self: center;
+}
+
 .panel {
   display: flex;
   flex-direction: column;

@@ -155,7 +155,11 @@ export const HomeComposer = forwardRef<HomeComposerHandle, Props>(function HomeC
       )}
 
       {mode === "voice" && hideVoiceOrb && (
-        <button type="button" className={styles.switch} onClick={() => setMode("text")}>
+        <button
+          type="button"
+          className={[styles.switch, styles.switchCentered].join(" ")}
+          onClick={() => setMode("text")}
+        >
           <Keyboard size={14} strokeWidth={1.75} /> Écrire plutôt
         </button>
       )}

@@ -135,6 +135,18 @@
   white-space: nowrap;
 }
 
+.planLink {
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: 2px;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-action-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
 .subjectCount {
   font-variant-numeric: tabular-nums;
   font-weight: var(--weight-semibold);

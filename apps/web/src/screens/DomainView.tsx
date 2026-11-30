@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { DomainCard, FindingCard, type FindingType } from "@elea/ds";
+import { DomainCard, FindingCard, formatDate, type FindingType } from "@elea/ds";
 import { Icon } from "../blocks/icons";
 import { useMemory, useGauges } from "../memory/store";
 import { domainCounts } from "../memory/domainCounts";
@@ -25,6 +25,7 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
   const domain = useMemory((s) => s.domains.find((d) => d.id === domainId));
   const findings = useMemory((s) => s.findings);
   const subjects = useMemory((s) => s.subjects);
+  const plans = useMemory((s) => s.plans);
   const today = useMemory((s) => s.today);
   const shown = useGauges((s) => s.shown);
   const pulses = useGauges((s) => s.pulses);
@@ -90,6 +91,13 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
           <ul className={styles.subjectList}>
             {domainSubjects.map((s) => {
               const count = findings.filter((f) => f.subjectId === s.id).length;
+              const activePlan = plans.find(
+                (p) =>
+                  (p.subjectId === s.id || s.planIds.includes(p.id)) &&
+                  (p.status === "active" || p.status === "waiting"),
+              );
+              const statusLabel =
+                s.status === "active" ? "En cours" : s.status === "paused" ? "En pause" : "Résolu";
               return (
                 <li key={s.id}>
                   <button
@@ -105,7 +113,32 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
                     </span>
                     <span className={styles.subjectBody}>
                       <span className={styles.subjectLabel}>{s.title}</span>
-                      <span className={styles.subjectMeta}>{s.summary}</span>
+                      <span className={styles.subjectMeta}>
+                        {statusLabel}
+                        {" · "}
+                        Dernier échange {formatDate(s.lastExchangeAt, "short")}
+                        {count > 0 ? ` · ${count} constat${count > 1 ? "s" : ""}` : null}
+                      </span>
+                      {activePlan && !embedded ? (
+                        <span
+                          className={styles.planLink}
+                          role="link"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            navigate(`/plans/${activePlan.id}`);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              navigate(`/plans/${activePlan.id}`);
+                            }
+                          }}
+                        >
+                          1 plan en cours
+                        </span>
+                      ) : null}
                     </span>
                     <span className={styles.subjectCount}>{count}</span>
                     {!embedded && <ChevronRight size={18} strokeWidth={1.75} aria-hidden />}

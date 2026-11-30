@@ -122,7 +122,7 @@ Carte d'un document de l'entreprise (#41) : icône de fichier, type, nom, sujet 
 
 ### Notification
 
-Ligne du centre de notifications (#51) : icône selon le type (alerte, point du lundi, rappel d'étape, source, échéance), titre, une ligne de résumé, heure, contexte (domaine ou plan), point « non lue », et états `unread` / `read` / `settled` (badge « Réglée »). Action secondaire optionnelle (ex. « Préparer une relance »).
+Ligne du centre de notifications (#51) : icône selon le type (alerte, point du lundi, rappel d'étape, source, échéance), titre, une ligne de résumé, heure, contexte (domaine ou plan), point « non lue », et états `unread` / `read` / `settled` (badge « Réglée »). Action secondaire optionnelle (ex. « Préparer une relance ») : fond action, texte `--color-text-on-action` ; masquée à l'état `settled`.
 
 ## 8. Accessibilité
 

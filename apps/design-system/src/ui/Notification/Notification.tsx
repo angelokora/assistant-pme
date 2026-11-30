@@ -66,7 +66,7 @@ export function Notification({
           {status === "settled" ? <span className={styles.settledTag}>Réglée</span> : null}
           {status === "unread" ? <span className={styles.dot} aria-hidden /> : null}
         </span>
-        {actionLabel && onAction ? (
+        {status !== "settled" && actionLabel && onAction ? (
           <span
             className={styles.action}
             role="link"

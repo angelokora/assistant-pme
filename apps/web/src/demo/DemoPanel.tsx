@@ -349,7 +349,7 @@ export function DemoPanel({ host = false }: Props) {
                 if (host) postDemoCommand({ type: "setShowVariantPill", value: v });
               }}
             />
-            Pastille de variantes
+            Afficher la pastille des variantes
           </label>
         </motion.aside>
       )}

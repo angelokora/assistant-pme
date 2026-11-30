@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
-import { Building2, CalendarDays, ListChecks } from "lucide-react";
+import { Bell, Building2, CalendarDays, ListChecks } from "lucide-react";
 
-export type DestinationId = "today" | "company" | "plans";
+export type DestinationId = "today" | "company" | "plans" | "notifications";
 
 export type Destination = {
   id: DestinationId;
@@ -25,6 +25,14 @@ export const DESTINATIONS: Destination[] = [
     ticket: { id: 25, name: "Mon entreprise et sujets" },
   },
   { id: "plans", label: "Plans", menuLabel: "Plans", path: "/plans", icon: ListChecks, ticket: { id: 27, name: "Plans et sources" } },
+  {
+    id: "notifications",
+    label: "Notifications",
+    menuLabel: "Notifs",
+    path: "/notifications",
+    icon: Bell,
+    ticket: { id: 51, name: "Centre de notifications" },
+  },
 ];
 
 export function destinationForPath(pathname: string): DestinationId | null {
@@ -38,5 +46,6 @@ export function destinationForPath(pathname: string): DestinationId | null {
     return "company";
   }
   if (pathname.startsWith("/plans")) return "plans";
+  if (pathname.startsWith("/notifications")) return "notifications";
   return null;
 }

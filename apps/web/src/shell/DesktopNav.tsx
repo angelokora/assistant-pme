@@ -17,6 +17,7 @@ export function DesktopNav({ active }: Props) {
   const params = useParams();
   const subjects = useMemory((s) => s.subjects);
   const findings = useMemory((s) => s.findings);
+  const unread = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const owner = useMemory((s) => s.owner);
   const onProfile = location.pathname.startsWith("/profil");
   const initials = `${owner.firstName.charAt(0)}${owner.lastName.charAt(0)}`.toUpperCase();
@@ -46,6 +47,11 @@ export function DesktopNav({ active }: Props) {
                   {isActive && <motion.span layoutId="nav-active-desk" className={styles.pip} transition={spring.snappy} />}
                   <Icon size={18} strokeWidth={1.75} aria-hidden />
                   <span>{d.label}</span>
+                  {d.id === "notifications" && unread > 0 ? (
+                    <span className={styles.badge} aria-label={`${unread} non lue${unread > 1 ? "s" : ""}`}>
+                      {unread > 9 ? "9+" : unread}
+                    </span>
+                  ) : null}
                 </NavLink>
               </li>
             );

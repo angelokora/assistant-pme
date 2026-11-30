@@ -222,6 +222,37 @@ export type Attention = {
   findingId?: string;
 };
 
+export type NotificationKind = "alert" | "monday" | "plan-reminder" | "source" | "deadline";
+export type NotificationStatus = "unread" | "read" | "settled";
+
+/** Cible d'ouverture au toucher d'une notification. */
+export type NotificationTarget =
+  | { kind: "plan"; planId: string }
+  | { kind: "finding"; findingId: string }
+  | { kind: "subject"; subjectId: string }
+  | { kind: "documents" }
+  | { kind: "scenario"; scenarioId: string }
+  | { kind: "composer" };
+
+export type AppNotification = {
+  id: string;
+  kind: NotificationKind;
+  status: NotificationStatus;
+  title: string;
+  body: string;
+  /** ISO datetime pour le groupement (Aujourd'hui / Cette semaine / Plus tôt). */
+  createdAt: string;
+  domainId?: string;
+  planId?: string;
+  /** Si présent : la notification disparaît quand l'étape est cochée. */
+  stepId?: string;
+  findingId?: string;
+  subjectId?: string;
+  target: NotificationTarget;
+  actionLabel?: string;
+  actionTarget?: NotificationTarget;
+};
+
 /** Phrases d'Éléa pour l'accueil hors besoin (pas de texte de scénario dans le code). */
 export type HomeContent = {
   summary: string;
@@ -239,6 +270,7 @@ export type Memory = {
   sources: Source[];
   plans: Plan[];
   attention: Attention[];
+  notifications: AppNotification[];
   account: { created: boolean; method?: "google" | "apple" | "email" };
   /** Façon de travailler du dirigeant (affichée dans Profil). */
   workStyle?: { summary: string; detail?: string } | null;
@@ -263,7 +295,9 @@ export type Effect =
   | { kind: "plan-step"; planId: string; stepId: string; status: PlanStep["status"] }
   | { kind: "account"; method: "google" | "apple" | "email" }
   | { kind: "update-attention"; attentionId: string; patch: Partial<Attention> }
-  | { kind: "remove-attention"; attentionId: string };
+  | { kind: "remove-attention"; attentionId: string }
+  | { kind: "update-notification"; notificationId: string; patch: Partial<AppNotification> }
+  | { kind: "remove-notification"; notificationId: string };
 
 // ---------- Scénario ----------
 export type Await =

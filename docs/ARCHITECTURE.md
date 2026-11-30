@@ -204,13 +204,14 @@ Les écrans Accueil, Mon entreprise, sujet traité, Plans et Documents **ne lise
 
 ## 5. Navigation et mise en page
 
-Pas de liste de conversations. Trois destinations, plus une porte d'entrée toujours visible :
+Pas de liste de conversations. Quatre destinations, plus une porte d'entrée toujours visible :
 
 | Destination | Contenu |
 | --- | --- |
 | **Aujourd'hui** | Accueil hors besoin : ce qui demande attention, plan en cours, derniers findings, suggestions |
 | **Mon entreprise** | Les domaines métier, documents, et recherche locale (domaines, sujets, constats, documents) |
 | **Plans** | Les plans en cours et terminés, avec leurs étapes et une recherche locale |
+| **Notifications** | Centre d'alertes, rappels et informations à surveiller (pastille des non lues) |
 | **Demander** (composer) | La porte d'entrée unique : voix, texte, dépôt de document |
 
 Un **besoin en cours** s'ouvre par-dessus la navigation (feuille plein écran sur mobile, colonne centrale sur ordinateur). Fermer un besoin le range : ses findings restent dans la mémoire, et il est rouvrable depuis le finding.
@@ -248,7 +249,7 @@ Quand `planId` est posé (choix de plan), le moteur enrichit automatiquement les
 
 **Auth déjà faite.** Si l'étape attend un `await.kind === "auth"` et que `account.created` est vrai en mémoire (compte créé plus tôt, p.ex. au connecteur), le moteur saute l'étape sans afficher le bloc.
 
-Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/domaine/:domainId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/recherche` (redirige vers `/entreprise`), `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante de recherche Mon entreprise (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
+Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/domaine/:domainId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/notifications`, `/recherche` (redirige vers `/entreprise`), `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante de recherche Mon entreprise (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
 
 ## 6. Mouvement
 

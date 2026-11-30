@@ -11,6 +11,7 @@ import { FindingPage } from "../screens/FindingPage";
 import { Profile } from "../screens/Profile";
 import { Plans } from "../screens/Plans";
 import { PlanDetail } from "../screens/PlanDetail";
+import { Notifications } from "../screens/Notifications";
 import { NeedView } from "../screens/NeedView";
 import { DemoPanel } from "../demo/DemoPanel";
 import { DeviceStage } from "../demo/DeviceStage";
@@ -57,6 +58,7 @@ function PrototypeRoutes() {
         <Route path="/documents" element={<Documents />} />
         <Route path="/plans" element={<Plans />} />
         <Route path="/plans/:planId" element={<PlanDetail />} />
+        <Route path="/notifications" element={<Notifications />} />
         <Route path="/recherche" element={<RechercheRedirect />} />
         <Route path="/profil" element={<Profile />} />
         <Route path="/finding/:findingId" element={<FindingPage />} />

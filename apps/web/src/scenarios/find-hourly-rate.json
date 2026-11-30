@@ -40,7 +40,7 @@
               "label": "Chercher dans la mémoire",
               "action": {
                 "kind": "route",
-                "target": "/recherche?find=a"
+                "target": "/entreprise?find=a"
               }
             },
             {

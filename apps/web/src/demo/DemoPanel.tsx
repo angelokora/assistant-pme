@@ -167,7 +167,7 @@ export function DemoPanel({ host = false }: Props) {
             </button>
           ))}
 
-          <p className={styles.group}>Recherche</p>
+          <p className={styles.group}>Retrouver (Mon entreprise)</p>
           {(["a", "b"] as const).map((v) => (
             <button
               key={v}

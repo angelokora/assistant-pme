@@ -5,7 +5,7 @@ import { ArrowRight, ChevronUp } from "lucide-react";
 import {
   Button,
   Card,
-  DimensionCard,
+  DomainCard,
   Elephant,
   FindingCard,
   Sheet,
@@ -247,20 +247,24 @@ export function Home() {
           </h1>
         </motion.header>
         <motion.section variants={blockItem} className={styles.dims} aria-label="Domaines">
-          {domains.map((d) => (
-            <DimensionCard
-              key={d.id}
-              id={d.id}
-              label={d.label}
-              icon={<Icon name={d.icon} />}
-              tone={d.tone}
-              summary={d.summary}
-              progress={d.progress}
-              status={d.status}
-              compact
-              onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
-            />
-          ))}
+          {domains.map((d) => {
+            const noted = findings.filter((f) => f.domainId === d.id).length;
+            const subjectCount = subjects.filter((s) => s.domainId === d.id).length;
+            return (
+              <DomainCard
+                key={d.id}
+                id={d.id}
+                label={d.label}
+                icon={<Icon name={d.icon} />}
+                tone={d.tone}
+                summary={d.summary}
+                notedCount={noted}
+                subjectCount={subjectCount}
+                compact
+                onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
+              />
+            );
+          })}
         </motion.section>
         <motion.section variants={blockItem} className={styles.topics} aria-label="Sujets traités">
           {subjects.map((s) => {

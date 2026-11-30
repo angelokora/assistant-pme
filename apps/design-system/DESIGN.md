@@ -97,7 +97,7 @@ L'interface doit être **vivante**. Les animations restent actives même si le s
 | --- | --- | --- |
 | Entrée des blocs | Montée + fondu, cascade 60 ms | `spring.gentle` |
 | Éléa écoute / réfléchit / parle | États de la mascotte (#33) ou orbe (Classique, dépréciée) | CSS |
-| « Noté dans… » | Vol vers la dimension | `spring.travel` |
+| « Noté dans… » | Vol vers la carte de domaine | `spring.travel` |
 | Appui | Enfoncement vers l'ombre | tokens `--press-*` |
 
 Règles : jamais plus de 450 ms pour une transition d'interface ; rien ne bouge pendant la lecture d'un texte.

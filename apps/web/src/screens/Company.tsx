@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { animate, motion } from "motion/react";
 import { ChevronRight, FileText } from "lucide-react";
-import { DimensionCard, blockItem, blockList, formatDate } from "@elea/ds";
+import { DomainCard, blockItem, blockList, formatDate } from "@elea/ds";
 import { Icon } from "../blocks/icons";
-import { useMemory } from "../memory/store";
+import { useMemory, useGauges } from "../memory/store";
+import { domainCounts } from "../memory/domainCounts";
 import { sortDocumentsRecent } from "./documentLabels";
 import styles from "./Company.module.css";
 
@@ -28,7 +29,11 @@ export function Company() {
   const navigate = useNavigate();
   const company = useMemory((s) => s.company);
   const domains = useMemory((s) => s.domains);
+  const findings = useMemory((s) => s.findings);
+  const subjects = useMemory((s) => s.subjects);
   const documents = useMemory((s) => s.documents);
+  const shown = useGauges((s) => s.shown);
+  const pulses = useGauges((s) => s.pulses);
 
   return (
     <motion.main className={styles.page} variants={blockList} initial="hidden" animate="shown">
@@ -57,19 +62,23 @@ export function Company() {
           Domaines
         </h2>
         <div className={styles.dims}>
-          {domains.map((d) => (
-            <DimensionCard
-              key={d.id}
-              id={d.id}
-              label={d.label}
-              icon={<Icon name={d.icon} />}
-              tone={d.tone}
-              summary={d.summary}
-              progress={d.progress}
-              status={d.status}
-              onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
-            />
-          ))}
+          {domains.map((d) => {
+            const counts = domainCounts(d.id, findings, subjects);
+            return (
+              <DomainCard
+                key={d.id}
+                id={d.id}
+                label={d.label}
+                icon={<Icon name={d.icon} />}
+                tone={d.tone}
+                summary={d.summary}
+                notedCount={shown[d.id] ?? counts.noted}
+                subjectCount={counts.subjects}
+                pulseKey={pulses[d.id]}
+                onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
+              />
+            );
+          })}
         </div>
       </motion.section>
 

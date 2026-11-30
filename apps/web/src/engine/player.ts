@@ -246,10 +246,10 @@ function applyStepEffects(step: Step, vars: StepVars) {
   if (!step.effects?.length) return;
   const effects = interpolateVars(step.effects, enrichPlanVars(vars));
   const gauges = useGauges.getState();
-  const dims = useMemory.getState().domains;
+  const findings = useMemory.getState().findings;
   for (const e of effects) {
     if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
-      gauges.shown[e.domainId] = dims.find((d) => d.id === e.domainId)?.progress ?? 0;
+      gauges.shown[e.domainId] = findings.filter((f) => f.domainId === e.domainId).length;
     }
   }
   useGauges.setState({ shown: { ...gauges.shown } });
@@ -282,10 +282,10 @@ export const usePlayer = create<PlayerState>((set, get) => {
     if (step.effects?.length) {
       const effects = interpolateVars(step.effects, vars);
       const gauges = useGauges.getState();
-      const dims = useMemory.getState().domains;
+      const findings = useMemory.getState().findings;
       for (const e of effects) {
         if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
-          gauges.shown[e.domainId] = dims.find((d) => d.id === e.domainId)?.progress ?? 0;
+          gauges.shown[e.domainId] = findings.filter((f) => f.domainId === e.domainId).length;
         }
       }
       useGauges.setState({ shown: { ...gauges.shown } });

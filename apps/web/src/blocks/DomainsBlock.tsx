@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { DimensionCard, Sheet } from "@elea/ds";
+import { DomainCard, Sheet } from "@elea/ds";
 import type { DomainsBlock } from "../engine/types";
 import { useMemory, useGauges } from "../memory/store";
+import { domainCounts } from "../memory/domainCounts";
 import { DomainView } from "../screens/DomainView";
 import { Icon } from "./icons";
 import { useStrip } from "./strip";
@@ -13,6 +14,8 @@ export function DomainGrid({ ids, compact }: { ids: string[]; compact?: boolean 
   const navigate = useNavigate();
   const location = useLocation();
   const domains = useMemory((s) => s.domains);
+  const findings = useMemory((s) => s.findings);
+  const subjects = useMemory((s) => s.subjects);
   const shown = useGauges((s) => s.shown);
   const pulses = useGauges((s) => s.pulses);
   const [openId, setOpenId] = useState<string | null>(null);
@@ -25,16 +28,17 @@ export function DomainGrid({ ids, compact }: { ids: string[]; compact?: boolean 
         {ids.map((id) => {
           const d = domains.find((x) => x.id === id);
           if (!d) return null;
+          const counts = domainCounts(d.id, findings, subjects);
           return (
-            <DimensionCard
+            <DomainCard
               key={d.id}
               id={d.id}
               label={d.label}
               icon={<Icon name={d.icon} />}
               tone={d.tone}
               summary={d.summary}
-              progress={shown[d.id] ?? d.progress}
-              status={d.status}
+              notedCount={shown[d.id] ?? counts.noted}
+              subjectCount={counts.subjects}
               pulseKey={pulses[d.id]}
               compact={compact}
               onClick={

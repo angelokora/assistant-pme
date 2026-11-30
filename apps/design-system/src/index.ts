@@ -11,6 +11,8 @@ export { Avatar } from "./ui/Avatar/Avatar";
 export { Chip } from "./ui/Chip/Chip";
 export { Card } from "./ui/Card/Card";
 export { Gauge } from "./ui/Gauge/Gauge";
+export { DomainCard, type DomainTone } from "./ui/DomainCard/DomainCard";
+/** @deprecated Utiliser `DomainCard`. */
 export { DimensionCard, type DimensionTone } from "./ui/DimensionCard/DimensionCard";
 export { NotedTag } from "./ui/NotedTag/NotedTag";
 export { ConfidenceBadge, type Confidence } from "./ui/ConfidenceBadge/ConfidenceBadge";

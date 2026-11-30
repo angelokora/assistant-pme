@@ -738,10 +738,16 @@
       "delayMs": 900,
       "effects": [
         {
+          "kind": "company",
+          "patch": {
+            "employees": 18
+          }
+        },
+        {
           "kind": "progress",
           "to": 0.4,
           "status": "active",
-          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
+          "summary": "18 salariés",
           "domainId": "team"
         },
         {
@@ -750,6 +756,34 @@
           "summary": "2 sujets identifiés",
           "status": "active",
           "domainId": "projects"
+        },
+        {
+          "kind": "finding",
+          "finding": {
+            "id": "f-effectif",
+            "type": "fact",
+            "title": "Effectif : 18 salariés",
+            "summary": "Bureau d'études à Nantes, 18 personnes dont l'équipe de production et le support.",
+            "createdAt": "2026-11-25T10:40:00",
+            "origin": "conversation",
+            "confidence": "confirmed",
+            "scenarioId": "onboarding",
+            "domainId": "team"
+          }
+        },
+        {
+          "kind": "finding",
+          "finding": {
+            "id": "f-sujets-ouverts",
+            "type": "fact",
+            "title": "Deux sujets identifiés",
+            "summary": "Savoir quelles affaires sont rentables ; être payé plus vite par les collectivités.",
+            "createdAt": "2026-11-25T10:40:00",
+            "origin": "conversation",
+            "confidence": "estimated",
+            "scenarioId": "onboarding",
+            "domainId": "projects"
+          }
         }
       ],
       "blocks": [
@@ -875,10 +909,16 @@
       "delayMs": 900,
       "effects": [
         {
+          "kind": "company",
+          "patch": {
+            "employees": 18
+          }
+        },
+        {
           "kind": "progress",
           "to": 0.4,
           "status": "active",
-          "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
+          "summary": "18 salariés",
           "domainId": "team"
         },
         {
@@ -887,6 +927,34 @@
           "summary": "2 sujets identifiés",
           "status": "active",
           "domainId": "projects"
+        },
+        {
+          "kind": "finding",
+          "finding": {
+            "id": "f-effectif",
+            "type": "fact",
+            "title": "Effectif : 18 salariés",
+            "summary": "Bureau d'études à Nantes, 18 personnes dont l'équipe de production et le support.",
+            "createdAt": "2026-11-25T10:40:00",
+            "origin": "conversation",
+            "confidence": "confirmed",
+            "scenarioId": "onboarding",
+            "domainId": "team"
+          }
+        },
+        {
+          "kind": "finding",
+          "finding": {
+            "id": "f-sujets-ouverts",
+            "type": "fact",
+            "title": "Deux sujets identifiés",
+            "summary": "Savoir quelles affaires sont rentables ; être payé plus vite par les collectivités.",
+            "createdAt": "2026-11-25T10:40:00",
+            "origin": "conversation",
+            "confidence": "estimated",
+            "scenarioId": "onboarding",
+            "domainId": "projects"
+          }
         }
       ],
       "blocks": [

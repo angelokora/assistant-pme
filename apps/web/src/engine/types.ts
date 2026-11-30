@@ -250,6 +250,7 @@ export type Memory = {
 export type Effect =
   | { kind: "progress"; domainId: string; to: number; status?: DomainStatus; summary?: string }
   | { kind: "work-style"; summary: string; detail?: string }
+  | { kind: "company"; patch: Partial<Memory["company"]> }
   | { kind: "finding"; finding: Finding }
   | { kind: "update-finding"; findingId: string; patch: Partial<Finding> }
   | { kind: "document"; document: EleaDocument }

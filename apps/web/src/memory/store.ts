@@ -45,6 +45,8 @@ function reduce(m: Memory, e: Effect): Memory {
         ...m,
         workStyle: { summary: e.summary, detail: e.detail ?? m.workStyle?.detail },
       };
+    case "company":
+      return { ...m, company: { ...m.company, ...e.patch } };
     case "finding": {
       const exists = m.findings.some((f) => f.id === e.finding.id);
       return {

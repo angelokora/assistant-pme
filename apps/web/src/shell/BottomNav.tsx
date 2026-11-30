@@ -7,22 +7,22 @@ import styles from "./BottomNav.module.css";
 
 type Props = {
   active: DestinationId | null;
-  /** Accueil C : un seul point d'entrée voix (orbe du contenu). */
-  hideComposer?: boolean;
+  /**
+   * Accueil C : l'éléphant du menu déclenche la parole (comme le héros),
+   * au lieu d'ouvrir le mode texte.
+   */
+  speakOnComposer?: boolean;
 };
 
-/** Barre basse mobile (variante A) : destinations + composer au centre. */
-export function BottomNav({ active, hideComposer }: Props) {
+/** Barre basse mobile (variante A) : destinations + composer au centre (toujours 5 emplacements). */
+export function BottomNav({ active, speakOnComposer }: Props) {
   const navigate = useNavigate();
   const unread = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const left = DESTINATIONS.slice(0, 2);
   const right = DESTINATIONS.slice(2);
 
   return (
-    <nav
-      className={[styles.bar, hideComposer && styles.barNoComposer].filter(Boolean).join(" ")}
-      aria-label="Navigation principale"
-    >
+    <nav className={styles.bar} aria-label="Navigation principale">
       {left.map((d) => (
         <NavItem
           key={d.id}
@@ -33,16 +33,16 @@ export function BottomNav({ active, hideComposer }: Props) {
           badge={d.id === "notifications" ? unread : 0}
         />
       ))}
-      {!hideComposer && (
-        <button
-          type="button"
-          className={styles.composer}
-          aria-label="Demander à Éléa"
-          onClick={() => navigate("/", { state: { openComposer: true } })}
-        >
-          <Elephant size={48} state="idle" decorative mic="badge" />
-        </button>
-      )}
+      <button
+        type="button"
+        className={styles.composer}
+        aria-label={speakOnComposer ? "Toucher pour parler" : "Demander à Éléa"}
+        onClick={() =>
+          navigate("/", { state: speakOnComposer ? { speak: true } : { openComposer: true } })
+        }
+      >
+        <Elephant size={48} state="idle" decorative mic="badge" />
+      </button>
       {right.map((d) => (
         <NavItem
           key={d.id}

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
@@ -65,14 +65,20 @@ export function Home() {
     (location.state as { openComposer?: boolean } | null)?.openComposer ? "text" : "voice",
   );
   const clearComposerState = useCallback(() => setComposerHandled(true), []);
-  const openComposer =
-    !composerHandled && !!(location.state as { openComposer?: boolean } | null)?.openComposer;
+  const navState = location.state as { openComposer?: boolean; speak?: boolean } | null;
+  const openComposer = !composerHandled && !!navState?.openComposer;
   const composerRef = useRef<HomeComposerHandle>(null);
   const unreadNotifications = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const presenceRadial = useRadialMic({
     enabled: menuB && variant === "c" && composerMode === "voice",
     onShortPress: () => composerRef.current?.listen(),
   });
+
+  useEffect(() => {
+    if (!navState?.speak || variant !== "c") return;
+    composerRef.current?.listen();
+    navigate(`${location.pathname}${location.search}`, { replace: true, state: {} });
+  }, [navState?.speak, variant, navigate, location.pathname, location.search]);
 
   const empty = !account.created && findings.length === 0;
   const activePlan = useMemo(() => plans.find((p) => p.status === "active") ?? plans[0], [plans]);

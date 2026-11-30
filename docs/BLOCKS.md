@@ -70,7 +70,7 @@ type CalloutBlock = BaseBlock & {
 ## 2. Connaissance de l'entreprise
 
 ### `domains` : les domaines métier
-Grille de cartes (2 colonnes sur mobile, jusqu'à 5 sur ordinateur). Chaque carte : icône, titre, résumé, jauge (remplacée par un compteur en #48), statut. Cliquer ouvre le détail du domaine.
+Grille de cartes (2 colonnes sur mobile, jusqu'à 5 sur ordinateur). Chaque carte : icône, titre, résumé, compteur d'éléments notés (et de sujets traités s'il y en a). Pas de jauge de complétude. Cliquer ouvre le détail du domaine.
 ```ts
 type DomainsBlock = BaseBlock & {
   type: "domains";

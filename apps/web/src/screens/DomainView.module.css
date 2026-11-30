@@ -19,6 +19,13 @@
   gap: var(--space-3);
 }
 
+.embedCounts {
+  margin: 0;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+}
+
 .embedSummary {
   margin: 0;
   font-size: var(--text-md);

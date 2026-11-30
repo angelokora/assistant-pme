@@ -2,9 +2,10 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { DimensionCard, FindingCard, Gauge, type FindingType } from "@elea/ds";
+import { DomainCard, FindingCard, type FindingType } from "@elea/ds";
 import { Icon } from "../blocks/icons";
-import { useMemory } from "../memory/store";
+import { useMemory, useGauges } from "../memory/store";
+import { domainCounts } from "../memory/domainCounts";
 import { useDetail } from "../shell/detailStore";
 import { FilterBar, FilterChip, FilterSection } from "./FilterBar";
 import { FINDING_TYPE_FILTER, sortFindingsRecent, typesPresent } from "./findings";
@@ -25,7 +26,10 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
   const findings = useMemory((s) => s.findings);
   const subjects = useMemory((s) => s.subjects);
   const today = useMemory((s) => s.today);
+  const shown = useGauges((s) => s.shown);
+  const pulses = useGauges((s) => s.pulses);
   const [filter, setFilter] = useState<FindingType | "all">("all");
+  const counts = domainCounts(domainId, findings, subjects);
 
   const domainFindings = useMemo(
     () => sortFindingsRecent(findings.filter((f) => f.domainId === domainId)),
@@ -49,14 +53,15 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
     <div className={[styles.view, embedded && styles.embedded].filter(Boolean).join(" ")}>
       {!embedded && (
         <header className={styles.header}>
-          <DimensionCard
+          <DomainCard
             id={domain.id}
             label={domain.label}
             icon={<Icon name={domain.icon} />}
             tone={domain.tone}
             summary={domain.summary}
-            progress={domain.progress}
-            status={domain.status}
+            notedCount={shown[domain.id] ?? counts.noted}
+            subjectCount={counts.subjects}
+            pulseKey={pulses[domain.id]}
           />
         </header>
       )}
@@ -64,7 +69,12 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
       {embedded && (
         <div className={styles.embedHead}>
           <p className={styles.embedSummary}>{domain.summary}</p>
-          <Gauge value={domain.progress} status={domain.status} label={`Connaissance : ${domain.label}`} />
+          <p className={styles.embedCounts}>
+            {counts.noted <= 1 ? `${counts.noted} élément noté` : `${counts.noted} éléments notés`}
+            {counts.subjects > 0
+              ? ` · ${counts.subjects <= 1 ? `${counts.subjects} sujet traité` : `${counts.subjects} sujets traités`}`
+              : null}
+          </p>
         </div>
       )}
 

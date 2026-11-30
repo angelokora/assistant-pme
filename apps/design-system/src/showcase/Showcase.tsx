@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Briefcase, Handshake, Mic, Scale, Users, Wallet } from "lucide-react";
 import {
-  ActionDock, AnswerCard, Avatar, Button, Callout, Chip, ChoiceCard, ChoiceGroup, ConfidenceBadge, DateField, DeviceFrame, DimensionCard, DocumentCard, DropZone, Elephant, FileTile, FindingCard, Gauge, IconButton, NotedTag, Orb, ProviderLogo, Sheet, Skeleton, StepList, ToastProvider, TranscriptText, Waveform, useToast,
+  ActionDock, AnswerCard, Avatar, Button, Callout, Chip, ChoiceCard, ChoiceGroup, ConfidenceBadge, DateField, DeviceFrame, DomainCard, DocumentCard, DropZone, Elephant, FileTile, FindingCard, Gauge, IconButton, NotedTag, Orb, ProviderLogo, Sheet, Skeleton, StepList, ToastProvider, TranscriptText, Waveform, useToast,
   type ElephantState, type ProviderId, type StepItem, type StepStatus,
 } from "../index";
 import { NBSP, NNBSP } from "../format";
@@ -47,7 +47,7 @@ function ShowcaseInner() {
   );
   const [orb, setOrb] = useState<ElephantState>("idle");
   const [level, setLevel] = useState(0.4);
-  const [progress, setProgress] = useState(0.35);
+  const [progress, setProgress] = useState(3);
   const [pulse, setPulse] = useState(0);
   const [words, setWords] = useState(0);
   const [chip, setChip] = useState("a");
@@ -188,20 +188,20 @@ function ShowcaseInner() {
       <section className={styles.section}>
         <h2 className={styles.h2}>Mémoire</h2>
         <div className={styles.row}>
-          <Button variant="secondary" onClick={() => { setProgress((p) => (p >= 1 ? 0.1 : Math.min(1, p + 0.3))); setPulse((n) => n + 1); }}>
-            Faire progresser
+          <Button variant="secondary" onClick={() => { setProgress((p) => Math.min(12, p + 1)); setPulse((n) => n + 1); }}>
+            Noter un élément
           </Button>
-          <div style={{ width: 200 }}><Gauge value={progress} status={progress >= 1 ? "enough" : "active"} /></div>
+          <div style={{ width: 200 }}><Gauge value={Math.min(1, progress / 8)} status={progress >= 8 ? "enough" : "active"} /></div>
         </div>
         <div className={styles.dims}>
-          <DimensionCard id="finances" label="Finances" icon={<Wallet size={18} />} tone="teal" summary="Charges connues" progress={progress} status={progress >= 1 ? "enough" : "active"} pulseKey={pulse} />
-          <DimensionCard id="commercial" label="Commercial" icon={<Handshake size={18} />} tone="bronze" summary="Taux marchés publics" progress={0.4} status="active" />
-          <DimensionCard id="team" label="Équipe" icon={<Users size={18} />} tone="icy" summary="14 en production" progress={0.55} status="active" />
-          <DimensionCard id="projects" label="Affaires" icon={<Briefcase size={18} />} tone="cherry" summary="Bouguenais déficitaire" progress={0.45} status="active" />
-          <DimensionCard id="legal" label="Juridique et administratif" icon={<Scale size={18} />} tone="ink" summary="Bail et RC pro" progress={0.3} status="todo" compact />
+          <DomainCard id="finances" label="Finances" icon={<Wallet size={18} />} tone="teal" summary="Charges connues" notedCount={progress} subjectCount={1} pulseKey={pulse} />
+          <DomainCard id="commercial" label="Commercial" icon={<Handshake size={18} />} tone="bronze" summary="Taux marchés publics" notedCount={2} subjectCount={1} />
+          <DomainCard id="team" label="Équipe" icon={<Users size={18} />} tone="icy" summary="14 en production" notedCount={3} />
+          <DomainCard id="projects" label="Affaires" icon={<Briefcase size={18} />} tone="cherry" summary="Bouguenais déficitaire" notedCount={4} subjectCount={2} />
+          <DomainCard id="legal" label="Juridique et administratif" icon={<Scale size={18} />} tone="ink" summary="Bail et RC pro" notedCount={2} compact />
         </div>
         <div style={{ maxWidth: 520, display: "grid", gap: 12 }}>
-          <NotedTag targetLabel="Mes finances" text={`Charges : 115${NNBSP}000${NBSP}€ par mois`} confidence="estimated" editable />
+          <NotedTag targetLabel="Finances" text={`Charges : 115${NNBSP}000${NBSP}€ par mois`} confidence="estimated" editable />
           <Callout tone="memory" title="Il reste novembre">La facture de novembre arrive à échéance le 30 décembre.</Callout>
           <Callout tone="success" title="C'est parti">Je vous rappelle la première étape jeudi matin.</Callout>
         </div>

@@ -206,9 +206,13 @@ export const useMemory = create<MemoryState>()(
   ),
 );
 
+function notedCountFor(domainId: string) {
+  return useMemory.getState().findings.filter((f) => f.domainId === domainId).length;
+}
+
 /**
- * Affichage des jauges : la valeur affichée attend que le « Noté dans… » arrive sur sa carte
- * (ou 2,4 s au plus), pour que le remplissage suive le vol. docs/BLOCKS.md, bloc noted.
+ * Compteurs de domaines : la valeur affichée attend que le « Noté dans… » arrive sur sa carte
+ * (ou 2,6 s au plus), pour que l'incrément suive le vol. docs/BLOCKS.md, bloc noted.
  */
 type GaugeState = {
   shown: Record<string, number>;
@@ -222,8 +226,8 @@ export const useGauges = create<GaugeState>((set) => ({
   pulses: {},
   land: (id) =>
     set((s) => ({
-      shown: { ...s.shown, [id]: useMemory.getState().domains.find((d) => d.id === id)?.progress ?? 0 },
+      shown: { ...s.shown, [id]: notedCountFor(id) },
       pulses: { ...s.pulses, [id]: (s.pulses[id] ?? 0) + 1 },
     })),
-  sync: (id) => set((s) => ({ shown: { ...s.shown, [id]: useMemory.getState().domains.find((d) => d.id === id)?.progress ?? 0 } })),
+  sync: (id) => set((s) => ({ shown: { ...s.shown, [id]: notedCountFor(id) } })),
 }));

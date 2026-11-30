@@ -40,9 +40,13 @@ export function DetailPanel() {
   const sources = useMemory((s) => s.sources);
   const open = kind !== null && id !== null;
 
+  const path = location.pathname;
+  const suppressIdlePlan =
+    path === "/entreprise" || path.startsWith("/entreprise/domaine/") || path.startsWith("/sujet/");
   const activePlan = plans.find((p) => p.status === "active") ?? plans.find((p) => p.status === "waiting");
   const connected = sources.filter((s) => s.status === "connected");
-  const hasIdleContext = !!activePlan || connected.length > 0;
+  const showIdlePlan = !!activePlan && !suppressIdlePlan;
+  const hasIdleContext = showIdlePlan || connected.length > 0;
 
   function handleClose() {
     close();
@@ -85,7 +89,7 @@ export function DetailPanel() {
     if (!open) {
       return (
         <aside className={styles.panel} aria-label="Contexte">
-          {activePlan && (
+          {showIdlePlan && activePlan && (
             <section className={styles.stack}>
               <p className={styles.eyebrow}>Plan en cours</p>
               <BlockRenderer

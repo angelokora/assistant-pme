@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { motion } from "motion/react";
 import { ArrowLeft, ChevronRight, MessageCircleQuestion, Search } from "lucide-react";
-import { Button, DocumentCard, Elephant, Gauge, Sheet, blockItem, blockList, formatDate, useToast } from "@elea/ds";
+import { Button, DocumentCard, Elephant, Sheet, blockItem, blockList, formatDate, useToast } from "@elea/ds";
 import type { SubjectStatus } from "../engine/types";
 import { SCENARIOS } from "../engine/scenarios";
 import { Icon } from "../blocks/icons";
@@ -218,34 +218,25 @@ export function Topic() {
             Plans
           </h2>
           <ul className={styles.planList}>
-            {subjectPlans.map((plan) => {
-              const done = plan.steps.filter((s) => s.status === "done").length;
-              const total = plan.steps.length || 1;
-              const next =
-                plan.steps.find((s) => s.status === "doing") ?? plan.steps.find((s) => s.status === "todo");
-              return (
-                <li key={plan.id}>
-                  <button type="button" className={styles.planRow} onClick={() => navigate(`/plans/${plan.id}`)}>
-                    <div className={styles.planTop}>
-                      <strong>{plan.title}</strong>
-                      <ChevronRight size={18} strokeWidth={1.75} aria-hidden />
-                    </div>
-                    <Gauge
-                      value={done / total}
-                      segments={total}
-                      status={done >= total ? "enough" : done > 0 ? "active" : "todo"}
-                      label={`${done} sur ${total}`}
-                      className={styles.planGauge}
-                    />
-                    {next && (
-                      <p className={styles.planNext}>
-                        Prochaine étape : {next.title}
-                      </p>
-                    )}
-                  </button>
-                </li>
-              );
-            })}
+            {subjectPlans.map((plan) => (
+              <li key={plan.id}>
+                <button type="button" className={styles.planRow} onClick={() => navigate(`/plans/${plan.id}`)}>
+                  <div className={styles.planTop}>
+                    <strong>{plan.title}</strong>
+                    <ChevronRight size={18} strokeWidth={1.75} aria-hidden />
+                  </div>
+                  <p className={styles.planStatus}>
+                    {plan.status === "active"
+                      ? "En cours"
+                      : plan.status === "waiting"
+                        ? "En attente"
+                        : plan.status === "done"
+                          ? "Terminé"
+                          : "Brouillon"}
+                  </p>
+                </button>
+              </li>
+            ))}
           </ul>
         </motion.section>
       )}

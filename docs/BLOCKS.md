@@ -11,7 +11,7 @@ Règles :
 
 ```ts
 type Block =
-  | LeadBlock | QuestionBlock | NotedBlock | DimensionsBlock | AnalysisBlock
+  | LeadBlock | QuestionBlock | NotedBlock | DomainsBlock | AnalysisBlock
   | ChoiceBlock | PlanBlock | ConnectorBlock | UploadBlock | ExtractionBlock
   | AnswerBlock | FormBlock | AuthBlock | FindingRefBlock | SuggestionsBlock
   | CalloutBlock;
@@ -43,11 +43,11 @@ type QuestionBlock = BaseBlock & {
 Routage : l'`await` de type `input` accepte un `quickRoutes` optionnel (`Record<idRéponse, idÉtape>`). Sans entrée pour l'id, la réponse rapide suit `next` comme une saisie libre. Avec une entrée, le moteur va à l'étape indiquée (ex. noter « à vérifier » puis continuer). Voir `docs/ARCHITECTURE.md`.
 
 ### `noted` : « Noté dans… »
-Confirme ce qui vient d'être retenu. Affiche toujours la **dimension** (« Noté dans Mes finances »). **Animation signature** : l'étiquette s'envole vers la carte de sa dimension, dont la jauge progresse. Bouton « Modifier » qui ouvre une correction en ligne.
+Confirme ce qui vient d'être retenu. Affiche toujours le **domaine** (« Noté dans Finances »). **Animation signature** : l'étiquette s'envole vers la carte de son domaine. Bouton « Modifier » qui ouvre une correction en ligne.
 ```ts
 type NotedBlock = BaseBlock & {
   type: "noted";
-  target: { kind: "dimension"; id: string; label: string }; // « Mes finances »
+  target: { kind: "domain"; id: string; label: string }; // « Finances »
   text: string;                                   // « Charges : environ 58 000 € par mois »
   confidence?: "confirmed" | "estimated" | "to-check";
   editable?: boolean;
@@ -69,16 +69,16 @@ type CalloutBlock = BaseBlock & {
 
 ## 2. Connaissance de l'entreprise
 
-### `dimensions` : les jauges
-Grille de cartes (2 × 2 sur mobile, en ligne sur ordinateur). Chaque carte : icône, titre, résumé, jauge, statut. Cliquer ouvre le détail de la dimension. Une carte « En cours » est mise en avant.
+### `domains` : les domaines métier
+Grille de cartes (2 colonnes sur mobile, jusqu'à 5 sur ordinateur). Chaque carte : icône, titre, résumé, jauge (remplacée par un compteur en #48), statut. Cliquer ouvre le détail du domaine.
 ```ts
-type DimensionsBlock = BaseBlock & {
-  type: "dimensions";
+type DomainsBlock = BaseBlock & {
+  type: "domains";
   title?: string;                    // « Approfondissons »
   subtitle?: string;
   compact?: boolean;                 // version réduite en tête de fil
   // Les valeurs viennent de la mémoire : le bloc ne liste que les ids à afficher.
-  dimensionIds: string[];
+  domainIds: string[];
 };
 ```
 
@@ -225,7 +225,7 @@ type AnswerBlock = BaseBlock & {
   keyPoints?: string[];
   recommendation?: string;
   sources?: { label: string; detail?: string }[];
-  savedTo?: { subjectId?: string; dimensionId?: string; label: string };
+  savedTo?: { subjectId?: string; domainId?: string; label: string };
   confidence?: "confirmed" | "estimated" | "to-check";
 };
 ```
@@ -305,7 +305,7 @@ Les étapes d'un scénario déclarent des effets, appliqués par le moteur :
 
 ```ts
 type Effect =
-  | { kind: "progress"; dimensionId: string; to: number; status?: "todo" | "active" | "enough"; summary?: string }
+  | { kind: "progress"; domainId: string; to: number; status?: "todo" | "active" | "enough"; summary?: string }
   | { kind: "finding"; finding: Finding }
   | { kind: "update-finding"; findingId: string; patch: Partial<Finding> }
   | { kind: "subject"; subject: Subject }

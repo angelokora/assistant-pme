@@ -91,13 +91,13 @@
                   }
                 ],
                 "savedTo": {
-                  "label": "Mon activité",
+                  "label": "Équipe",
                   "subjectId": "sous-traiter-structure"
                 }
               }
             ],
-            "dimensionId": "activity",
-            "subjectId": "sous-traiter-structure"
+            "subjectId": "sous-traiter-structure",
+            "domainId": "team"
           }
         }
       ],
@@ -135,7 +135,7 @@
             }
           ],
           "savedTo": {
-            "label": "Mon activité",
+            "label": "Équipe",
             "subjectId": "sous-traiter-structure"
           }
         },

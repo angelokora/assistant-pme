@@ -11,7 +11,7 @@ export function FindingRefBlockView({ block }: BlockProps<FindingRefBlockType>) 
   const navigate = useNavigate();
   const finding = useMemory((s) => s.findings.find((f) => f.id === block.findingId));
   const subject = useMemory((s) => s.subjects.find((t) => t.id === finding?.subjectId));
-  const dimension = useMemory((s) => s.dimensions.find((d) => d.id === finding?.dimensionId));
+  const domain = useMemory((s) => s.domains.find((d) => d.id === finding?.domainId));
   const today = useMemory((s) => s.today);
   const openDetail = useDetail((s) => s.open);
 
@@ -30,7 +30,7 @@ export function FindingRefBlockView({ block }: BlockProps<FindingRefBlockType>) 
         layoutId={`finding-shell-${finding.id}`}
         findingType={finding.type}
         title={finding.title}
-        topicLabel={subject?.title ?? dimension?.label ?? finding.dimensionId}
+        topicLabel={subject?.title ?? domain?.label ?? finding.domainId}
         createdAt={finding.createdAt}
         today={today}
         origin={finding.origin}

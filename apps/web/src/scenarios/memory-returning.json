@@ -12,79 +12,6 @@
     "firstName": "Thomas",
     "lastName": "Morel"
   },
-  "dimensions": [
-    {
-      "id": "activity",
-      "label": "Mon activité",
-      "icon": "briefcase",
-      "tone": "icy",
-      "progress": 0.75,
-      "status": "enough",
-      "summary": "Bureau d'études fluides et thermique, 18 salariés, Nantes",
-      "gaps": [
-        {
-          "id": "g-act-1",
-          "question": "Quelles affaires occupent le plus vos équipes en ce moment ?",
-          "scenarioId": "ask-subcontract"
-        },
-        {
-          "id": "g-act-2",
-          "question": "Combien d'affaires structure prévoyez-vous cette année ?"
-        }
-      ]
-    },
-    {
-      "id": "finances",
-      "label": "Mes finances",
-      "icon": "wallet",
-      "tone": "teal",
-      "progress": 0.9,
-      "status": "enough",
-      "summary": "Revient connu : 58 € de l'heure",
-      "gaps": [
-        {
-          "id": "g-fin-1",
-          "question": "Quelles collectivités vous doivent encore de l'argent ?",
-          "scenarioId": "inform-payment"
-        },
-        {
-          "id": "g-fin-2",
-          "question": "Votre taux de revient a-t-il bougé depuis les dernières embauches ?",
-          "scenarioId": "find-hourly-rate"
-        }
-      ]
-    },
-    {
-      "id": "profile",
-      "label": "Mon profil",
-      "icon": "user",
-      "tone": "cherry",
-      "progress": 0.55,
-      "status": "active",
-      "summary": "Études le matin, gestion le soir",
-      "gaps": [
-        {
-          "id": "g-pro-1",
-          "question": "Qui prend les décisions commerciales quand vous êtes en étude ?"
-        }
-      ]
-    },
-    {
-      "id": "priorities",
-      "label": "Mes priorités",
-      "icon": "target",
-      "tone": "bronze",
-      "progress": 0.8,
-      "status": "enough",
-      "summary": "1 plan en cours, 1 en attente",
-      "gaps": [
-        {
-          "id": "g-pri-1",
-          "question": "Souhaitez-vous mettre en pause un plan pour accélérer un autre ?"
-        }
-      ]
-    }
-  ],
   "findings": [
     {
       "id": "f-charges",
@@ -95,8 +22,8 @@
       "origin": "gmail",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "finances",
-      "subjectId": "rentabilite-affaire"
+      "subjectId": "rentabilite-affaire",
+      "domainId": "finances"
     },
     {
       "id": "f-heures",
@@ -107,8 +34,8 @@
       "origin": "conversation",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "activity",
-      "subjectId": "rentabilite-affaire"
+      "subjectId": "rentabilite-affaire",
+      "domainId": "team"
     },
     {
       "id": "f-taux-revient",
@@ -132,8 +59,8 @@
           "text": "Charges mensuelles 115 000 € ÷ 1 960 h facturables (14 personnes × 140 h)."
         }
       ],
-      "dimensionId": "finances",
-      "subjectId": "taux-horaire-publics"
+      "subjectId": "taux-horaire-publics",
+      "domainId": "finances"
     },
     {
       "id": "f-taux-vente",
@@ -143,8 +70,8 @@
       "createdAt": "2026-11-04T20:30:00",
       "origin": "conversation",
       "confidence": "confirmed",
-      "dimensionId": "finances",
-      "subjectId": "taux-horaire-publics"
+      "subjectId": "taux-horaire-publics",
+      "domainId": "commercial"
     },
     {
       "id": "f-marge-moyenne",
@@ -154,8 +81,8 @@
       "createdAt": "2026-12-09T07:00:00",
       "origin": "conversation",
       "confidence": "estimated",
-      "dimensionId": "finances",
-      "subjectId": "rentabilite-affaire"
+      "subjectId": "rentabilite-affaire",
+      "domainId": "projects"
     },
     {
       "id": "f-bouguenais",
@@ -165,8 +92,8 @@
       "createdAt": "2026-12-15T07:00:00",
       "origin": "conversation",
       "confidence": "estimated",
-      "dimensionId": "activity",
-      "subjectId": "rentabilite-affaire"
+      "subjectId": "rentabilite-affaire",
+      "domainId": "projects"
     },
     {
       "id": "f-delai-collectivites",
@@ -177,8 +104,8 @@
       "origin": "conversation",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "finances",
-      "subjectId": "retards-collectivites"
+      "subjectId": "retards-collectivites",
+      "domainId": "finances"
     },
     {
       "id": "f-reze",
@@ -189,8 +116,8 @@
       "origin": "conversation",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "finances",
-      "subjectId": "retards-collectivites"
+      "subjectId": "retards-collectivites",
+      "domainId": "finances"
     },
     {
       "id": "f-collectivites-dues",
@@ -200,8 +127,8 @@
       "createdAt": "2026-12-01T20:30:00",
       "origin": "drive",
       "confidence": "estimated",
-      "dimensionId": "finances",
-      "subjectId": "retards-collectivites"
+      "subjectId": "retards-collectivites",
+      "domainId": "finances"
     },
     {
       "id": "f-equipe",
@@ -211,8 +138,8 @@
       "createdAt": "2026-12-02T21:10:00",
       "origin": "conversation",
       "confidence": "confirmed",
-      "dimensionId": "activity",
-      "subjectId": "sous-traiter-structure"
+      "subjectId": "sous-traiter-structure",
+      "domainId": "team"
     },
     {
       "id": "f-profil-journees",
@@ -223,7 +150,7 @@
       "origin": "conversation",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "profile"
+      "domainId": "team"
     },
     {
       "id": "f-decision-rentabilite",
@@ -234,8 +161,8 @@
       "origin": "conversation",
       "confidence": "confirmed",
       "scenarioId": "onboarding",
-      "dimensionId": "priorities",
-      "subjectId": "rentabilite-affaire"
+      "subjectId": "rentabilite-affaire",
+      "domainId": "projects"
     },
     {
       "id": "f-rc-pro",
@@ -259,7 +186,7 @@
           "text": "Le contrat se reconduit tacitement. Demandez une offre concurrente avant fin décembre."
         }
       ],
-      "dimensionId": "finances"
+      "domainId": "legal"
     },
     {
       "id": "f-bail",
@@ -269,7 +196,7 @@
       "createdAt": "2026-11-28T08:45:00",
       "origin": "drive",
       "confidence": "confirmed",
-      "dimensionId": "finances"
+      "domainId": "legal"
     },
     {
       "id": "f-forges",
@@ -279,7 +206,7 @@
       "createdAt": "2026-11-20T14:35:00",
       "origin": "drive",
       "confidence": "confirmed",
-      "dimensionId": "activity"
+      "domainId": "projects"
     },
     {
       "id": "f-gaudin",
@@ -289,8 +216,8 @@
       "createdAt": "2026-12-10T09:25:00",
       "origin": "gmail",
       "confidence": "confirmed",
-      "dimensionId": "activity",
-      "subjectId": "sous-traiter-structure"
+      "subjectId": "sous-traiter-structure",
+      "domainId": "team"
     }
   ],
   "documents": [
@@ -507,7 +434,7 @@
         {
           "id": "t3",
           "title": "Noter la décision dans la mémoire",
-          "detail": "Rangée dans Mes finances, sujet Taux horaire des marchés publics.",
+          "detail": "Rangée dans Commercial, sujet Taux horaire des marchés publics.",
           "due": "2026-11-04",
           "status": "done"
         }
@@ -579,7 +506,8 @@
       "planIds": [
         "p-rentabilite"
       ],
-      "summary": "Revient fixé à 58 € de l'heure ; recherche des affaires déficitaires en cours."
+      "summary": "Revient fixé à 58 € de l'heure ; recherche des affaires déficitaires en cours.",
+      "domainId": "projects"
     },
     {
       "id": "retards-collectivites",
@@ -595,7 +523,8 @@
       "planIds": [
         "p-delais-paiement"
       ],
-      "summary": "44 500 € en attente ; délai moyen passé de 45 à 61 jours."
+      "summary": "44 500 € en attente ; délai moyen passé de 45 à 61 jours.",
+      "domainId": "finances"
     },
     {
       "id": "sous-traiter-structure",
@@ -608,7 +537,8 @@
         "ask-subcontract"
       ],
       "planIds": [],
-      "summary": "Question posée pour l'affaire Bouguenais ; pas encore tranchée."
+      "summary": "Question posée pour l'affaire Bouguenais ; pas encore tranchée.",
+      "domainId": "team"
     },
     {
       "id": "taux-horaire-publics",
@@ -623,7 +553,101 @@
       "planIds": [
         "p-taux-publics"
       ],
-      "summary": "Taux vendu fixé à 72 € de l'heure ; revient de 58 € de l'heure."
+      "summary": "Taux vendu fixé à 72 € de l'heure ; revient de 58 € de l'heure.",
+      "domainId": "commercial"
     }
-  ]
+  ],
+  "domains": [
+    {
+      "id": "finances",
+      "label": "Finances",
+      "icon": "wallet",
+      "tone": "teal",
+      "progress": 0.85,
+      "status": "enough",
+      "summary": "Revient connu : 58 € de l'heure",
+      "gaps": [
+        {
+          "id": "g-fin-1",
+          "question": "Quelles collectivités vous doivent encore de l'argent ?",
+          "scenarioId": "inform-payment"
+        },
+        {
+          "id": "g-fin-2",
+          "question": "Votre taux de revient a-t-il bougé depuis les dernières embauches ?",
+          "scenarioId": "find-hourly-rate"
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "label": "Commercial",
+      "icon": "handshake",
+      "tone": "bronze",
+      "progress": 0.55,
+      "status": "active",
+      "summary": "Taux marchés publics : 72 € de l'heure",
+      "gaps": [
+        {
+          "id": "g-com-1",
+          "question": "Quels clients représentent le plus de chiffre d'affaires cette année ?"
+        }
+      ]
+    },
+    {
+      "id": "team",
+      "label": "Équipe",
+      "icon": "users",
+      "tone": "icy",
+      "progress": 0.7,
+      "status": "enough",
+      "summary": "14 en production, 4 en gestion et commercial",
+      "gaps": [
+        {
+          "id": "g-team-1",
+          "question": "Sous-traitez-vous encore toute la structure, ou embauchez-vous ?",
+          "scenarioId": "ask-subcontract"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "label": "Affaires",
+      "icon": "briefcase",
+      "tone": "cherry",
+      "progress": 0.65,
+      "status": "active",
+      "summary": "Affaire Bouguenais repérée comme déficitaire",
+      "gaps": [
+        {
+          "id": "g-proj-1",
+          "question": "Quelles affaires occupent le plus vos équipes en ce moment ?",
+          "scenarioId": "ask-subcontract"
+        },
+        {
+          "id": "g-proj-2",
+          "question": "Combien d'affaires structure prévoyez-vous cette année ?"
+        }
+      ]
+    },
+    {
+      "id": "legal",
+      "label": "Juridique et administratif",
+      "icon": "scale",
+      "tone": "ink",
+      "progress": 0.45,
+      "status": "active",
+      "summary": "Bail et RC pro repérés",
+      "gaps": [
+        {
+          "id": "g-leg-1",
+          "question": "Avez-vous d'autres contrats à reconduction tacite à surveiller ?"
+        }
+      ]
+    }
+  ],
+  "workStyle": {
+    "summary": "Études le matin, réunions l'après-midi, gestion le soir",
+    "detail": "Thomas fait encore des études le matin. L'après-midi : réunions de chantier et offres. La gestion se fait le soir."
+  }
 }

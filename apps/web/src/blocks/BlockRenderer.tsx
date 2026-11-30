@@ -5,7 +5,7 @@ import type { Block } from "../engine/types";
 import { LeadBlockView } from "./LeadBlock";
 import { QuestionBlockView } from "./QuestionBlock";
 import { NotedBlockView } from "./NotedBlock";
-import { DimensionsBlockView } from "./DimensionsBlock";
+import { DomainsBlockView } from "./DomainsBlock";
 import { CalloutBlockView } from "./CalloutBlock";
 import { SuggestionsBlockView } from "./SuggestionsBlock";
 import { ConnectorBlockView } from "./ConnectorBlock";
@@ -27,7 +27,7 @@ const RENDERERS: Partial<Record<Block["type"], ComponentType<BlockProps<never>>>
   lead: LeadBlockView,
   question: QuestionBlockView,
   noted: NotedBlockView,
-  dimensions: DimensionsBlockView,
+  domains: DomainsBlockView,
   callout: CalloutBlockView,
   suggestions: SuggestionsBlockView,
   connector: ConnectorBlockView,

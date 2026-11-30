@@ -6,7 +6,7 @@ import { Home } from "../screens/Home";
 import { Company } from "../screens/Company";
 import { Topic } from "../screens/Topic";
 import { Documents } from "../screens/Documents";
-import { DimensionPage } from "../screens/DimensionPage";
+import { DomainPage } from "../screens/DomainPage";
 import { FindingPage } from "../screens/FindingPage";
 import { Profile } from "../screens/Profile";
 import { Plans } from "../screens/Plans";
@@ -30,6 +30,11 @@ function LegacySubjectRedirect() {
   return <Navigate to={`/sujet/${subjectId}`} replace />;
 }
 
+function LegacyDomainRedirect() {
+  const { domainId = "" } = useParams();
+  return <Navigate to={`/entreprise/domaine/${domainId}`} replace />;
+}
+
 function PrototypeRoutes() {
   useDemoBridge();
 
@@ -38,7 +43,8 @@ function PrototypeRoutes() {
       <Route element={<Shell />}>
         <Route path="/" element={<Home />} />
         <Route path="/entreprise" element={<Company />} />
-        <Route path="/entreprise/dimension/:dimensionId" element={<DimensionPage />} />
+        <Route path="/entreprise/domaine/:domainId" element={<DomainPage />} />
+        <Route path="/entreprise/dimension/:domainId" element={<LegacyDomainRedirect />} />
         <Route path="/sujet/:subjectId" element={<Topic />} />
         <Route path="/entreprise/:subjectId" element={<LegacySubjectRedirect />} />
         <Route path="/documents" element={<Documents />} />

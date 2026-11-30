@@ -5,7 +5,7 @@ import { Gauge } from "../Gauge/Gauge";
 import { press, spring } from "../../motion/springs";
 import styles from "./DimensionCard.module.css";
 
-export type DimensionTone = "icy" | "teal" | "cherry" | "bronze";
+export type DimensionTone = "icy" | "teal" | "cherry" | "bronze" | "ink";
 
 type Props = {
   id: string;
@@ -23,7 +23,7 @@ type Props = {
 
 const STATUS_LABEL = { todo: "", active: "En cours", enough: "Suffisant" } as const;
 
-/** Carte d'une dimension de connaissance (Mon activité, Mes finances…). Cible des vols « Noté dans… ». */
+/** Carte d'un domaine métier (Finances, Commercial…). Cible des vols « Noté dans… ». */
 export function DimensionCard({ id, label, icon, tone, summary, progress, status, pulseKey = 0, compact, onClick }: Props) {
   const controls = useAnimationControls();
   const [ripple, setRipple] = useState(0);
@@ -53,7 +53,7 @@ export function DimensionCard({ id, label, icon, tone, summary, progress, status
       animate={controls}
       whileTap={press}
       onClick={onClick}
-      data-dimension-target={id}
+      data-domain-target={id}
       className={[styles.card, compact && styles.compact, status === "active" && styles.active, status === "enough" && styles.enough]
         .filter(Boolean)
         .join(" ")}

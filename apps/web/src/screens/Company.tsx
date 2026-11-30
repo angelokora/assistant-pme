@@ -1,11 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AnimatePresence, animate, motion } from "motion/react";
+import { animate, motion } from "motion/react";
 import { ChevronRight, FileText } from "lucide-react";
 import { DimensionCard, blockItem, blockList, formatDate } from "@elea/ds";
 import { Icon } from "../blocks/icons";
 import { useMemory } from "../memory/store";
-import { latestFindingDate } from "./findings";
 import { sortDocumentsRecent } from "./documentLabels";
 import styles from "./Company.module.css";
 
@@ -24,16 +23,11 @@ function AnimatedCount({ value }: { value: number }) {
   return <span>{shown}</span>;
 }
 
-const STATUS_LABEL = { active: "En cours", paused: "En pause", resolved: "Résolu" } as const;
-
-/** Écran Mon entreprise : dimensions et sujets traités. */
+/** Écran Mon entreprise : domaines métier et documents. */
 export function Company() {
   const navigate = useNavigate();
   const company = useMemory((s) => s.company);
-  const dimensions = useMemory((s) => s.dimensions);
-  const subjects = useMemory((s) => s.subjects);
-  const findings = useMemory((s) => s.findings);
-  const plans = useMemory((s) => s.plans);
+  const domains = useMemory((s) => s.domains);
   const documents = useMemory((s) => s.documents);
 
   return (
@@ -58,12 +52,12 @@ export function Company() {
         </p>
       </motion.header>
 
-      <motion.section variants={blockItem} aria-labelledby="dims-title">
-        <h2 id="dims-title" className={styles.sectionTitle}>
-          Dimensions
+      <motion.section variants={blockItem} aria-labelledby="domains-title">
+        <h2 id="domains-title" className={styles.sectionTitle}>
+          Domaines
         </h2>
         <div className={styles.dims}>
-          {dimensions.map((d) => (
+          {domains.map((d) => (
             <DimensionCard
               key={d.id}
               id={d.id}
@@ -73,59 +67,10 @@ export function Company() {
               summary={d.summary}
               progress={d.progress}
               status={d.status}
-              onClick={() => navigate(`/entreprise/dimension/${d.id}`)}
+              onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
             />
           ))}
         </div>
-      </motion.section>
-
-      <motion.section variants={blockItem} aria-labelledby="subjects-title">
-        <h2 id="subjects-title" className={styles.sectionTitle}>
-          Sujets traités
-        </h2>
-        {subjects.length === 0 ? (
-          <p className={["voice", styles.emptyVoice].join(" ")}>
-            Aucun sujet traité pour l'instant. Dès qu'une problématique se dessine, je la range ici.
-          </p>
-        ) : (
-          <ul className={styles.topicList}>
-            <AnimatePresence initial={false}>
-              {subjects.map((s) => {
-                const list = findings.filter((f) => f.subjectId === s.id);
-                const latest = latestFindingDate(list);
-                const plan = plans.find((p) => s.planIds.includes(p.id) || p.subjectId === s.id);
-                return (
-                  <motion.li key={s.id} layout transition={{ type: "spring", stiffness: 420, damping: 32 }}>
-                    <button type="button" className={styles.topicRow} onClick={() => navigate(`/sujet/${s.id}`)}>
-                      <span className={styles.topicIcon} aria-hidden>
-                        <Icon name={s.icon} />
-                      </span>
-                      <span className={styles.topicBody}>
-                        <span className={styles.topicLabel}>{s.title}</span>
-                        <span className={styles.topicMeta}>
-                          {STATUS_LABEL[s.status]}
-                          {" · "}
-                          {list.length === 0
-                            ? "Aucun constat"
-                            : latest
-                              ? `Dernier échange ${formatDate(latest, "short")}`
-                              : null}
-                          {plan
-                            ? ` · ${plan.steps.filter((st) => st.status === "done").length}/${plan.steps.length} étapes`
-                            : null}
-                        </span>
-                      </span>
-                      <span className={styles.topicCount} aria-label={`${list.length} constats`}>
-                        <AnimatedCount value={list.length} />
-                      </span>
-                      <ChevronRight size={18} strokeWidth={1.75} aria-hidden className={styles.chevron} />
-                    </button>
-                  </motion.li>
-                );
-              })}
-            </AnimatePresence>
-          </ul>
-        )}
       </motion.section>
 
       <motion.section variants={blockItem} aria-labelledby="documents-title">

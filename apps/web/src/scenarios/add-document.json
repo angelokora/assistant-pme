@@ -108,7 +108,7 @@
             "origin": "document",
             "confidence": "confirmed",
             "scenarioId": "add-document",
-            "dimensionId": "activity"
+            "domainId": "team"
           }
         },
         {
@@ -122,7 +122,7 @@
             "origin": "document",
             "confidence": "confirmed",
             "scenarioId": "add-document",
-            "dimensionId": "finances"
+            "domainId": "finances"
           }
         }
       ],
@@ -163,9 +163,9 @@
           "id": "ad-noted-act",
           "type": "noted",
           "target": {
-            "kind": "dimension",
-            "id": "activity",
-            "label": "Mon activité"
+            "kind": "domain",
+            "id": "team",
+            "label": "Équipe"
           },
           "text": "Devis Résidence Les Forges : 24 800 € HT",
           "confidence": "confirmed",
@@ -176,9 +176,9 @@
           "id": "ad-noted-fin",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Acompte de 30 % à la commande : 7 440 €",
           "confidence": "confirmed",

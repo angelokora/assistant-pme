@@ -8,41 +8,41 @@ import { useMemory } from "../memory/store";
 import { useDetail } from "../shell/detailStore";
 import { FilterBar, FilterChip, FilterSection } from "./FilterBar";
 import { FINDING_TYPE_FILTER, sortFindingsRecent, typesPresent } from "./findings";
-import styles from "./DimensionView.module.css";
+import styles from "./DomainView.module.css";
 
 type Props = {
-  dimensionId: string;
+  domainId: string;
   /** Dans une feuille (onboarding) : pas de retour, en-tête compact. */
   embedded?: boolean;
   openFindingId?: string;
 };
 
-/** Contenu d'une dimension : savoir, manques, sujets liés. */
-export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
+/** Contenu d'un domaine : sujets traités, savoir, manques. */
+export function DomainView({ domainId, embedded, openFindingId }: Props) {
   const navigate = useNavigate();
   const openDetail = useDetail((s) => s.open);
-  const dimension = useMemory((s) => s.dimensions.find((d) => d.id === dimensionId));
+  const domain = useMemory((s) => s.domains.find((d) => d.id === domainId));
   const findings = useMemory((s) => s.findings);
   const subjects = useMemory((s) => s.subjects);
   const today = useMemory((s) => s.today);
   const [filter, setFilter] = useState<FindingType | "all">("all");
 
-  const dimFindings = useMemo(
-    () => sortFindingsRecent(findings.filter((f) => f.dimensionId === dimensionId)),
-    [findings, dimensionId],
+  const domainFindings = useMemo(
+    () => sortFindingsRecent(findings.filter((f) => f.domainId === domainId)),
+    [findings, domainId],
   );
-  const present = useMemo(() => typesPresent(dimFindings), [dimFindings]);
-  const visible = filter === "all" ? dimFindings : dimFindings.filter((f) => f.type === filter);
+  const present = useMemo(() => typesPresent(domainFindings), [domainFindings]);
+  const visible = filter === "all" ? domainFindings : domainFindings.filter((f) => f.type === filter);
 
-  const linkedSubjects = useMemo(() => {
-    const ids = new Set(dimFindings.map((f) => f.subjectId).filter(Boolean) as string[]);
-    return subjects.filter((s) => ids.has(s.id));
-  }, [dimFindings, subjects]);
+  const domainSubjects = useMemo(
+    () => subjects.filter((s) => s.domainId === domainId),
+    [subjects, domainId],
+  );
 
-  const gaps = dimension?.gaps ?? [];
+  const gaps = domain?.gaps ?? [];
 
-  if (!dimension) {
-    return <p className={styles.empty}>Cette dimension n'existe pas dans la mémoire.</p>;
+  if (!domain) {
+    return <p className={styles.empty}>Ce domaine n'existe pas dans la mémoire.</p>;
   }
 
   return (
@@ -50,31 +50,70 @@ export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
       {!embedded && (
         <header className={styles.header}>
           <DimensionCard
-            id={dimension.id}
-            label={dimension.label}
-            icon={<Icon name={dimension.icon} />}
-            tone={dimension.tone}
-            summary={dimension.summary}
-            progress={dimension.progress}
-            status={dimension.status}
+            id={domain.id}
+            label={domain.label}
+            icon={<Icon name={domain.icon} />}
+            tone={domain.tone}
+            summary={domain.summary}
+            progress={domain.progress}
+            status={domain.status}
           />
         </header>
       )}
 
       {embedded && (
         <div className={styles.embedHead}>
-          <p className={styles.embedSummary}>{dimension.summary}</p>
-          <Gauge value={dimension.progress} status={dimension.status} label={`Connaissance : ${dimension.label}`} />
+          <p className={styles.embedSummary}>{domain.summary}</p>
+          <Gauge value={domain.progress} status={domain.status} label={`Connaissance : ${domain.label}`} />
         </div>
       )}
 
-      <section aria-labelledby={`know-${dimensionId}`}>
-        <h2 id={`know-${dimensionId}`} className={styles.sectionTitle}>
+      <section aria-labelledby={`subj-${domainId}`}>
+        <h2 id={`subj-${domainId}`} className={styles.sectionTitle}>
+          Sujets traités
+        </h2>
+        {domainSubjects.length === 0 ? (
+          <p className={["voice", styles.emptyVoice].join(" ")}>
+            Aucun sujet traité dans ce domaine pour l'instant.
+          </p>
+        ) : (
+          <ul className={styles.subjectList}>
+            {domainSubjects.map((s) => {
+              const count = findings.filter((f) => f.subjectId === s.id).length;
+              return (
+                <li key={s.id}>
+                  <button
+                    type="button"
+                    className={styles.subjectRow}
+                    onClick={() => {
+                      if (embedded) return;
+                      navigate(`/sujet/${s.id}`);
+                    }}
+                  >
+                    <span className={styles.subjectIcon} aria-hidden>
+                      <Icon name={s.icon} />
+                    </span>
+                    <span className={styles.subjectBody}>
+                      <span className={styles.subjectLabel}>{s.title}</span>
+                      <span className={styles.subjectMeta}>{s.summary}</span>
+                    </span>
+                    <span className={styles.subjectCount}>{count}</span>
+                    {!embedded && <ChevronRight size={18} strokeWidth={1.75} aria-hidden />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <section aria-labelledby={`know-${domainId}`}>
+        <h2 id={`know-${domainId}`} className={styles.sectionTitle}>
           Ce qu'Éléa sait
         </h2>
-        {dimFindings.length === 0 ? (
+        {domainFindings.length === 0 ? (
           <p className={["voice", styles.emptyVoice].join(" ")}>
-            Je n'ai encore rien de précis sur {dimension.label.toLowerCase()}.
+            Je n'ai encore rien de précis sur {domain.label.toLowerCase()}.
           </p>
         ) : (
           <>
@@ -84,10 +123,10 @@ export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
                   active={filter === "all"}
                   onClick={() => setFilter("all")}
                   label="Tous"
-                  count={dimFindings.length}
+                  count={domainFindings.length}
                 />
                 {present.map((t) => {
-                  const count = dimFindings.filter((f) => f.type === t).length;
+                  const count = domainFindings.filter((f) => f.type === t).length;
                   return (
                     <FilterChip
                       key={t}
@@ -119,7 +158,7 @@ export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
                           layoutId={isOpen || embedded ? undefined : `finding-shell-${f.id}`}
                           findingType={f.type}
                           title={f.title}
-                          topicLabel={subject?.title ?? dimension.label}
+                          topicLabel={subject?.title ?? domain.label}
                           createdAt={f.createdAt}
                           today={today}
                           origin={f.origin}
@@ -142,8 +181,8 @@ export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
       </section>
 
       {gaps.length > 0 && (
-        <section aria-labelledby={`miss-${dimensionId}`}>
-          <h2 id={`miss-${dimensionId}`} className={styles.sectionTitle}>
+        <section aria-labelledby={`miss-${domainId}`}>
+          <h2 id={`miss-${domainId}`} className={styles.sectionTitle}>
             Ce qui manque
           </h2>
           <ul className={styles.gapList}>
@@ -165,45 +204,6 @@ export function DimensionView({ dimensionId, embedded, openFindingId }: Props) {
           </ul>
         </section>
       )}
-
-      <section aria-labelledby={`subj-${dimensionId}`}>
-        <h2 id={`subj-${dimensionId}`} className={styles.sectionTitle}>
-          Sujets traités liés
-        </h2>
-        {linkedSubjects.length === 0 ? (
-          <p className={["voice", styles.emptyVoice].join(" ")}>
-            Aucun sujet traité ne touche encore cette dimension.
-          </p>
-        ) : (
-          <ul className={styles.subjectList}>
-            {linkedSubjects.map((s) => {
-              const count = findings.filter((f) => f.subjectId === s.id).length;
-              return (
-                <li key={s.id}>
-                  <button
-                    type="button"
-                    className={styles.subjectRow}
-                    onClick={() => {
-                      if (embedded) return;
-                      navigate(`/sujet/${s.id}`);
-                    }}
-                  >
-                    <span className={styles.subjectIcon} aria-hidden>
-                      <Icon name={s.icon} />
-                    </span>
-                    <span className={styles.subjectBody}>
-                      <span className={styles.subjectLabel}>{s.title}</span>
-                      <span className={styles.subjectMeta}>{s.summary}</span>
-                    </span>
-                    <span className={styles.subjectCount}>{count}</span>
-                    {!embedded && <ChevronRight size={18} strokeWidth={1.75} aria-hidden />}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
     </div>
   );
 }

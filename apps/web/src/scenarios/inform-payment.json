@@ -42,9 +42,9 @@
           "id": "ip-noted",
           "type": "noted",
           "target": {
-            "kind": "dimension",
+            "kind": "domain",
             "id": "finances",
-            "label": "Mes finances"
+            "label": "Finances"
           },
           "text": "Mairie de Rezé : situation n° 3 réglée, 18 400 €",
           "confidence": "confirmed",

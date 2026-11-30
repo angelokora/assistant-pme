@@ -38,6 +38,23 @@
   box-shadow: inset 0 0 0 var(--border-width) var(--color-border), var(--shadow-1);
 }
 
+.workSummary {
+  margin: 0;
+  font-family: var(--font-voice);
+  font-variation-settings: var(--voice-variation);
+  font-size: var(--text-lg);
+  line-height: var(--leading-snug);
+  text-wrap: pretty;
+}
+
+.workDetail,
+.workEmpty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
 .field {
   display: flex;
   flex-direction: column;

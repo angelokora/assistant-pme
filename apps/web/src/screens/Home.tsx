@@ -56,7 +56,7 @@ export function Home() {
   const attention = useMemory((s) => s.attention);
   const plans = useMemory((s) => s.plans);
   const findings = useMemory((s) => s.findings);
-  const dimensions = useMemory((s) => s.dimensions);
+  const domains = useMemory((s) => s.domains);
   const subjects = useMemory((s) => s.subjects);
   const home = useMemory((s) => s.home);
   const openDetail = useDetail((s) => s.open);
@@ -83,10 +83,10 @@ export function Home() {
     () => [...findings].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 5),
     [findings],
   );
-  const contextLabel = (f: { subjectId?: string; dimensionId: string }) =>
+  const contextLabel = (f: { subjectId?: string; domainId: string }) =>
     subjects.find((t) => t.id === f.subjectId)?.title ??
-    dimensions.find((d) => d.id === f.dimensionId)?.label ??
-    f.dimensionId;
+    domains.find((d) => d.id === f.domainId)?.label ??
+    f.domainId;
   const suggestions = home?.suggestions ?? [];
   const stop = usePlayer((s) => s.stop);
   const start = usePlayer((s) => s.start);
@@ -246,8 +246,8 @@ export function Home() {
             <AnimatedMoneyText text={home?.summary ?? ""} />
           </h1>
         </motion.header>
-        <motion.section variants={blockItem} className={styles.dims} aria-label="Dimensions">
-          {dimensions.map((d) => (
+        <motion.section variants={blockItem} className={styles.dims} aria-label="Domaines">
+          {domains.map((d) => (
             <DimensionCard
               key={d.id}
               id={d.id}
@@ -258,7 +258,7 @@ export function Home() {
               progress={d.progress}
               status={d.status}
               compact
-              onClick={() => navigate(`/entreprise/dimension/${d.id}`)}
+              onClick={() => navigate(`/entreprise/domaine/${d.id}`)}
             />
           ))}
         </motion.section>

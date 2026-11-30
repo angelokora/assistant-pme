@@ -16,7 +16,7 @@ Le prototype imite le futur produit : **un modèle produit des données structur
          ▼
  ┌─────────────────┐      effets     ┌──────────────────────┐
  │ Fil du besoin   │────────────────►│ Mémoire (store)      │
- │ (BlockRenderer) │                 │ dimensions, sujets,  │
+ │ (BlockRenderer) │                 │ domains, sujets,  │
  └─────────────────┘                 │ findings, sources,   │
                                      │ plans                │
                                      └──────────┬───────────┘
@@ -123,7 +123,7 @@ Un store `zustand`, persisté en `localStorage` pour survivre au rechargement.
 type Memory = {
   company: Company;              // nom, secteur, ville, effectif, ancienneté
   owner: Owner;                  // prénom, rôle
-  dimensions: Dimension[];       // Mon activité, Mes finances, Mon profil, Mes priorités (standard)
+  domains: Domain[];             // Finances, Commercial, Équipe, Affaires, Juridique et administratif
   subjects: Subject[];           // sujets traités : problématiques travaillées avec Éléa
   findings: Finding[];
   documents: EleaDocument[];     // documents de l'entreprise (page /documents), rattachables à un sujet
@@ -132,6 +132,7 @@ type Memory = {
   attention: Attention[];        // ce que l'accueil met en avant aujourd'hui
   today: string;                 // date fictive de la démo (ISO), jamais la date système
   account: { created: boolean; method?: "google" | "apple" | "email" };
+  workStyle?: { summary: string; detail?: string } | null; // façon de travailler (page Profil)
   home?: {                       // phrases d'Éléa pour l'accueil (preset returning)
     summary: string;             // synthèse variante B / phrase variante C
     suggestions: { id: string; label: string; scenarioId: string }[];
@@ -147,11 +148,11 @@ type Attention = {
   planId?: string; stepId?: string; findingId?: string;
 };
 
-type Dimension = {
+type Domain = {
   id: string;
   label: string;
   icon: string;
-  tone: "icy" | "teal" | "cherry" | "bronze";
+  tone: "icy" | "teal" | "cherry" | "bronze" | "ink";
   progress: number;
   status: "todo" | "active" | "enough";
   summary: string;
@@ -163,6 +164,7 @@ type Subject = {
   title: string;
   icon: string;
   status: "active" | "paused" | "resolved";
+  domainId: string;              // domaine métier du sujet
   openedAt: string;
   lastExchangeAt: string;
   scenarioIds: string[];
@@ -173,7 +175,7 @@ type Subject = {
 type Finding = {
   id: string;
   type: "answer" | "fact" | "decision" | "plan" | "document" | "action";
-  dimensionId: string;           // obligatoire
+  domainId: string;           // obligatoire
   subjectId?: string;            // sujet traité, s'il y a lieu
   title: string;
   summary: string;
@@ -207,7 +209,7 @@ Pas de liste de conversations. Quatre destinations, plus une porte d'entrée tou
 | Destination | Contenu |
 | --- | --- |
 | **Aujourd'hui** | Accueil hors besoin : ce qui demande attention, plan en cours, derniers findings, suggestions |
-| **Mon entreprise** | Les dimensions, les sujets et leurs findings, les documents, les sources connectées |
+| **Mon entreprise** | Les domaines métier, puis l'accès aux documents ; les sujets se voient dans chaque domaine |
 | **Plans** | Les plans en cours et terminés, avec leurs étapes |
 | **Recherche** | Retrouver n'importe quel finding (texte ou voix) |
 | **Demander** (composer) | La porte d'entrée unique : voix, texte, dépôt de document |
@@ -247,12 +249,12 @@ Quand `planId` est posé (choix de plan), le moteur enrichit automatiquement les
 
 **Auth déjà faite.** Si l'étape attend un `await.kind === "auth"` et que `account.created` est vrai en mémoire (compte créé plus tôt, p.ex. au connecteur), le moteur saute l'étape sans afficher le bloc.
 
-Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/dimension/:dimensionId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/recherche`, `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante Recherche (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
+Routes (`react-router`) : `/`, `/entreprise`, `/entreprise/domaine/:domainId`, `/sujet/:subjectId` (redirection depuis `/entreprise/:subjectId`), `/profil`, `/documents` (`?doc=` met un document en avant), `/plans`, `/plans/:planId`, `/recherche`, `/besoin/:scenarioId`, `/finding/:findingId`. Le paramètre `?v=a|b|c` choisit la variante de l'accueil ; `?menu=a|b` le menu mobile ; `?find=a|b` la variante Recherche (liste ou tuiles). Les choix du panneau démo sont persistés et utilisés en l'absence de paramètre d'URL.
 
 ## 6. Mouvement
 
 - Bibliothèque `motion`. Les ressorts et durées sont des tokens (`apps/design-system/src/motion`).
-- `layoutId` partagé pour les éléments qui voyagent : l'étiquette « Noté dans… » vole vers la carte de sa dimension ; une carte de finding s'agrandit en panneau de détail.
+- `layoutId` partagé pour les éléments qui voyagent : l'étiquette « Noté dans… » vole vers la carte de sa domain ; une carte de finding s'agrandit en panneau de détail.
 - `AnimatePresence` pour les entrées et sorties de blocs ; entrée en cascade de 60 ms entre blocs.
 - Les animations restent actives par défaut, même si le système demande de les réduire. Un interrupteur du panneau démo les coupe (`MotionConfig reducedMotion="always"`).
 

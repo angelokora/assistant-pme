@@ -15,7 +15,7 @@ type Props = {
   openFindingId?: string;
   /** Filtre texte (page sujet). */
   query?: string;
-  /** Affiche aussi un filtre par dimension. */
+  /** Affiche aussi un filtre par domaine. */
   showDimensionFilter?: boolean;
 };
 
@@ -30,7 +30,7 @@ export function TopicFindings({
   const navigate = useNavigate();
   const openDetail = useDetail((s) => s.open);
   const findings = useMemory((s) => s.findings);
-  const dimensions = useMemory((s) => s.dimensions);
+  const domains = useMemory((s) => s.domains);
   const today = useMemory((s) => s.today);
   const [filter, setFilter] = useState<FindingType | "all">("all");
   const [dimensionFilter, setDimensionFilter] = useState<string | "all">("all");
@@ -48,14 +48,14 @@ export function TopicFindings({
 
   const present = useMemo(() => typesPresent(searched), [searched]);
   const presentDims = useMemo(() => {
-    const ids = new Set(searched.map((f) => f.dimensionId));
-    return dimensions.filter((d) => ids.has(d.id));
-  }, [searched, dimensions]);
+    const ids = new Set(searched.map((f) => f.domainId));
+    return domains.filter((d) => ids.has(d.id));
+  }, [searched, domains]);
 
   const visible = useMemo(() => {
     let list = searched;
     if (filter !== "all") list = list.filter((f) => f.type === filter);
-    if (dimensionFilter !== "all") list = list.filter((f) => f.dimensionId === dimensionFilter);
+    if (dimensionFilter !== "all") list = list.filter((f) => f.domainId === dimensionFilter);
     return list;
   }, [searched, filter, dimensionFilter]);
 
@@ -85,15 +85,15 @@ export function TopicFindings({
           })}
         </FilterBar>
         {showDimensionFilter && presentDims.length > 1 && (
-          <FilterBar aria-label="Filtrer par dimension">
+          <FilterBar aria-label="Filtrer par domaine">
             <FilterChip
               active={dimensionFilter === "all"}
               onClick={() => setDimensionFilter("all")}
-              label="Toutes dimensions"
+              label="Tous les domaines"
               count={searched.length}
             />
             {presentDims.map((d) => {
-              const count = searched.filter((f) => f.dimensionId === d.id).length;
+              const count = searched.filter((f) => f.domainId === d.id).length;
               return (
                 <FilterChip
                   key={d.id}
@@ -116,7 +116,7 @@ export function TopicFindings({
             <AnimatePresence mode="popLayout" initial={false}>
               {visible.map((f) => {
                 const isOpen = f.id === openFindingId;
-                const dim = dimensions.find((d) => d.id === f.dimensionId);
+                const dim = domains.find((d) => d.id === f.domainId);
                 return (
                   <motion.li
                     key={f.id}

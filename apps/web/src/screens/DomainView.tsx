@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { DomainCard, FindingCard, formatDate, type FindingType } from "@elea/ds";
+import { FindingCard, formatDate, type FindingType } from "@elea/ds";
 import { Icon } from "../blocks/icons";
 import { useMemory, useGauges } from "../memory/store";
 import { domainCounts } from "../memory/domainCounts";
@@ -28,7 +28,6 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
   const plans = useMemory((s) => s.plans);
   const today = useMemory((s) => s.today);
   const shown = useGauges((s) => s.shown);
-  const pulses = useGauges((s) => s.pulses);
   const [filter, setFilter] = useState<FindingType | "all">("all");
   const counts = domainCounts(domainId, findings, subjects);
 
@@ -52,32 +51,19 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
 
   return (
     <div className={[styles.view, embedded && styles.embedded].filter(Boolean).join(" ")}>
-      {!embedded && (
-        <header className={styles.header}>
-          <DomainCard
-            id={domain.id}
-            label={domain.label}
-            icon={<Icon name={domain.icon} />}
-            tone={domain.tone}
-            summary={domain.summary}
-            notedCount={shown[domain.id] ?? counts.noted}
-            subjectCount={counts.subjects}
-            pulseKey={pulses[domain.id]}
-          />
-        </header>
-      )}
-
-      {embedded && (
-        <div className={styles.embedHead}>
-          <p className={styles.embedSummary}>{domain.summary}</p>
-          <p className={styles.embedCounts}>
-            {counts.noted <= 1 ? `${counts.noted} élément noté` : `${counts.noted} éléments notés`}
-            {counts.subjects > 0
-              ? ` · ${counts.subjects <= 1 ? `${counts.subjects} sujet traité` : `${counts.subjects} sujets traités`}`
-              : null}
-          </p>
-        </div>
-      )}
+      <header className={embedded ? styles.embedHead : styles.pageHead}>
+        <p className={styles.embedSummary}>{domain.summary}</p>
+        <p className={styles.embedCounts}>
+          {(shown[domain.id] ?? counts.noted) <= 0
+            ? "Aucun élément noté"
+            : (shown[domain.id] ?? counts.noted) === 1
+              ? "1 élément noté"
+              : `${shown[domain.id] ?? counts.noted} éléments notés`}
+          {counts.subjects > 0
+            ? ` · ${counts.subjects === 1 ? "1 sujet traité" : `${counts.subjects} sujets traités`}`
+            : null}
+        </p>
+      </header>
 
       <section aria-labelledby={`subj-${domainId}`}>
         <h2 id={`subj-${domainId}`} className={styles.sectionTitle}>
@@ -140,7 +126,6 @@ export function DomainView({ domainId, embedded, openFindingId }: Props) {
                         </span>
                       ) : null}
                     </span>
-                    <span className={styles.subjectCount}>{count}</span>
                     {!embedded && <ChevronRight size={18} strokeWidth={1.75} aria-hidden />}
                   </button>
                 </li>

@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import type { OrbState } from "@elea/ds";
-import type { Await, Block, BlockResolution, Reply, Scenario, Step, StepVars } from "./types";
+import type { Await, Block, BlockResolution, Effect, Reply, Scenario, Step, StepVars } from "./types";
 import { choiceDoneSummary } from "../blocks/doneSummary";
 import { useUploadInbox } from "../blocks/uploadInbox";
 import { SCENARIOS } from "./scenarios";
@@ -241,20 +241,38 @@ function routeTo(scenario: Scenario, target: string): string[] | null {
   return null;
 }
 
+function domainIdsFromEffects(effects: Effect[]) {
+  const ids = new Set<string>();
+  for (const e of effects) {
+    if (e.kind === "progress") ids.add(e.domainId);
+    if (e.kind === "finding") ids.add(e.finding.domainId);
+  }
+  return ids;
+}
+
+/** Figé le compteur affiché avant d'appliquer les findings, pour que l'incrément suive le vol « Noté ». */
+function freezeDomainCounts(
+  effects: Effect[],
+  findings: { domainId: string }[],
+  gauges: { shown: Record<string, number> },
+) {
+  for (const id of domainIdsFromEffects(effects)) {
+    if (gauges.shown[id] === undefined) {
+      gauges.shown[id] = findings.filter((f) => f.domainId === id).length;
+    }
+  }
+}
+
 /** Applique les effets d'une étape sans l'afficher (saut démo). */
 function applyStepEffects(step: Step, vars: StepVars) {
   if (!step.effects?.length) return;
   const effects = interpolateVars(step.effects, enrichPlanVars(vars));
   const gauges = useGauges.getState();
   const findings = useMemory.getState().findings;
-  for (const e of effects) {
-    if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
-      gauges.shown[e.domainId] = findings.filter((f) => f.domainId === e.domainId).length;
-    }
-  }
+  freezeDomainCounts(effects, findings, gauges);
   useGauges.setState({ shown: { ...gauges.shown } });
   useMemory.getState().apply(effects);
-  for (const e of effects) if (e.kind === "progress") useGauges.getState().sync(e.domainId);
+  for (const id of domainIdsFromEffects(effects)) useGauges.getState().sync(id);
 }
 
 export const usePlayer = create<PlayerState>((set, get) => {
@@ -283,14 +301,12 @@ export const usePlayer = create<PlayerState>((set, get) => {
       const effects = interpolateVars(step.effects, vars);
       const gauges = useGauges.getState();
       const findings = useMemory.getState().findings;
-      for (const e of effects) {
-        if (e.kind === "progress" && gauges.shown[e.domainId] === undefined) {
-          gauges.shown[e.domainId] = findings.filter((f) => f.domainId === e.domainId).length;
-        }
-      }
+      freezeDomainCounts(effects, findings, gauges);
       useGauges.setState({ shown: { ...gauges.shown } });
       useMemory.getState().apply(effects);
-      for (const e of effects) if (e.kind === "progress") setTimeout(() => useGauges.getState().sync(e.domainId), 2600);
+      for (const id of domainIdsFromEffects(effects)) {
+        setTimeout(() => useGauges.getState().sync(id), 2600);
+      }
     }
 
     const blocks = interpolateVars(step.blocks, vars);

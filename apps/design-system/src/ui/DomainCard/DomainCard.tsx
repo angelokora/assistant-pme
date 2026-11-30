@@ -65,7 +65,9 @@ export function DomainCard({
   }, [pulseKey]);
 
   const notedLabel =
-    notedCount <= 1 ? (
+    notedCount <= 0 ? (
+      <>Aucun élément noté</>
+    ) : notedCount === 1 ? (
       <>
         <AnimatedCount value={notedCount} /> élément noté
       </>

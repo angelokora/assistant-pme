@@ -85,6 +85,9 @@
   --color-on-memory: var(--ink-900);
   --color-on-info: var(--ink-900);
   --color-on-action-soft: var(--white);
+  /* Pastille de compteur (notifications) : blanc sur cherry, AA. */
+  --color-on-badge: var(--white);
+  --badge-outline: 2px solid var(--ink-900);
 
   --gradient-presence: radial-gradient(120% 120% at 30% 25%, #e7b48c 0%, var(--bronze-400) 28%, #c4435e 58%, var(--cherry-500) 82%, #6b0724 100%);
 
@@ -252,6 +255,8 @@
   --color-on-memory: var(--bronze-700);
   --color-on-info: var(--ink-900);
   --color-on-action-soft: var(--teal-600);
+  --color-on-badge: var(--white);
+  --badge-outline: none;
 
   --font-voice: "Fraunces Variable", "Fraunces", Georgia, serif;
   --font-ui: "Instrument Sans Variable", "Instrument Sans", system-ui, sans-serif;

@@ -35,7 +35,7 @@ export function Shell() {
   const onHome = location.pathname === "/";
   const onProfile = location.pathname.startsWith("/profil");
   const active = destinationForPath(location.pathname);
-  const hideComposer = onHome && homeVariant === "c";
+  const speakOnComposer = onHome && homeVariant === "c";
   const menuB = menuVariant === "b";
   const initials = `${owner.firstName.charAt(0)}${owner.lastName.charAt(0)}`.toUpperCase();
 
@@ -81,7 +81,9 @@ export function Shell() {
 
       {(desktop || tablet || mobile) && <DetailPanel />}
 
-      {mobile && !inNeed && !menuB && <BottomNav active={active} hideComposer={hideComposer} />}
+      {mobile && !inNeed && !menuB && (
+        <BottomNav active={active} speakOnComposer={speakOnComposer} />
+      )}
       {mobile && menuB && <RadialMenu active={active} needsFallbackOrb={!onHome && !inNeed} />}
 
       <VariantPill />

@@ -70,6 +70,7 @@ Texte courant ≥ 4,5 ; grand texte / icônes ≥ 3.
 
 - Bronze et Icy ne portent jamais de texte « décor » : utiliser `--color-on-memory` / `--color-on-info`.
 - Cherry reste réservé à la présence d'Éléa. Sur aplat Cherry (Vivant), texte `--color-on-presence` (blanc).
+- Pastille de compteur (notifications) : `--color-on-badge` (blanc dans les deux thèmes) et `--badge-outline` (contour d'encre 2 px en Vivant, aucun en Classique).
 - Une donnée chiffrée ne se signale jamais par la couleur seule.
 
 ## 3. Typographie

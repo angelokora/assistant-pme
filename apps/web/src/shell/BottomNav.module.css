@@ -13,10 +13,6 @@
   box-shadow: 0 -2px 0 var(--color-border);
 }
 
-.barNoComposer {
-  grid-template-columns: repeat(4, 1fr);
-}
-
 .item {
   display: grid;
   justify-items: center;
@@ -78,9 +74,11 @@
   padding: 0 4px;
   border-radius: var(--radius-full);
   background: var(--color-presence);
-  color: var(--color-on-presence);
+  color: var(--color-on-badge);
+  outline: var(--badge-outline);
+  outline-offset: -2px;
   font-size: 10px;
-  font-weight: var(--weight-semibold);
+  font-weight: 700;
   line-height: 16px;
   text-align: center;
   font-variant-numeric: tabular-nums;

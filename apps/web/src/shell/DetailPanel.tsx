@@ -41,12 +41,17 @@ export function DetailPanel() {
   const open = kind !== null && id !== null;
 
   const path = location.pathname;
+  /** Accueil et notifications : pas de contexte idle (Vincent : rien mis en avant). */
+  const suppressIdleContext = path === "/" || path.startsWith("/notifications");
   const suppressIdlePlan =
-    path === "/entreprise" || path.startsWith("/entreprise/domaine/") || path.startsWith("/sujet/");
+    suppressIdleContext ||
+    path === "/entreprise" ||
+    path.startsWith("/entreprise/domaine/") ||
+    path.startsWith("/sujet/");
   const activePlan = plans.find((p) => p.status === "active") ?? plans.find((p) => p.status === "waiting");
   const connected = sources.filter((s) => s.status === "connected");
   const showIdlePlan = !!activePlan && !suppressIdlePlan;
-  const hasIdleContext = showIdlePlan || connected.length > 0;
+  const hasIdleContext = !suppressIdleContext && (showIdlePlan || connected.length > 0);
 
   function handleClose() {
     close();

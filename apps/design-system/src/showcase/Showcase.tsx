@@ -437,6 +437,8 @@ function ShowcaseInner() {
             timeLabel="5 déc."
             contextLabel="Juridique et administratif"
             icon={<CalendarClock size={18} strokeWidth={1.75} />}
+            actionLabel="Demander une offre"
+            onAction={() => toast.show("Masqué quand réglée")}
           />
           <Notification
             kind="source"

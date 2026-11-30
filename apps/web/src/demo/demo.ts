@@ -50,7 +50,7 @@ const initial = {
   menuVariant: "a" as MenuVariant,
   findVariant: "a" as FindVariant,
   mailInterrupted: false,
-  showVariantPill: true,
+  showVariantPill: false,
   radialHintSeen: false,
   device: "desktop" as DeviceMode,
   orientation: "portrait" as DeviceOrientation,

@@ -34,8 +34,8 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   margin: 0 auto;
   border: 0;
   border-radius: var(--radius-full);
@@ -45,9 +45,20 @@
   cursor: pointer;
 }
 
+.presenceMic:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring), var(--shadow-2);
+}
+
 .presenceMic:active {
   transform: translate(var(--press-shift), var(--press-shift));
   box-shadow: var(--press-shadow);
+}
+
+.presenceHint {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
 }
 
 .header {

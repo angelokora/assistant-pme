@@ -127,17 +127,13 @@ export function Notifications() {
   return (
     <motion.main className={styles.page} variants={blockList} initial="hidden" animate="shown">
       <motion.header variants={blockItem} className={styles.header}>
-        <div className={styles.headerRow}>
-          <div>
-            <p className="eyebrow">À surveiller</p>
-            <h1 className={["voice", styles.title].join(" ")}>Notifications</h1>
-          </div>
-          {unread > 0 ? (
-            <button type="button" className={styles.markAll} onClick={() => markAll()}>
-              Tout marquer comme lu
-            </button>
-          ) : null}
-        </div>
+        <p className="eyebrow">À surveiller</p>
+        <h1 className={["voice", styles.title].join(" ")}>Notifications</h1>
+        {unread > 0 ? (
+          <button type="button" className={styles.markAll} onClick={() => markAll()}>
+            Tout lire
+          </button>
+        ) : null}
       </motion.header>
 
       {groups.length === 0 ? (

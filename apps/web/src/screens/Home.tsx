@@ -61,13 +61,16 @@ export function Home() {
   const openDetail = useDetail((s) => s.open);
 
   const [composerHandled, setComposerHandled] = useState(false);
+  const [composerMode, setComposerMode] = useState<"voice" | "listening" | "text">(
+    (location.state as { openComposer?: boolean } | null)?.openComposer ? "text" : "voice",
+  );
   const clearComposerState = useCallback(() => setComposerHandled(true), []);
   const openComposer =
     !composerHandled && !!(location.state as { openComposer?: boolean } | null)?.openComposer;
   const composerRef = useRef<HomeComposerHandle>(null);
   const unreadNotifications = useMemory((s) => s.notifications.filter((n) => n.status === "unread").length);
   const presenceRadial = useRadialMic({
-    enabled: menuB && variant === "c",
+    enabled: menuB && variant === "c" && composerMode === "voice",
     onShortPress: () => composerRef.current?.listen(),
   });
 
@@ -131,8 +134,9 @@ export function Home() {
       ref={composerRef}
       forceOpen={openComposer}
       onHandled={clearComposerState}
-      hideVoiceOrb={menuB && variant === "c"}
+      hideVoiceOrb={variant === "c"}
       onUnknownChange={setUnknownAsk}
+      onModeChange={variant === "c" ? setComposerMode : undefined}
     />
   );
 
@@ -163,27 +167,31 @@ export function Home() {
           ? "1 notification vous attend"
           : `${unreadNotifications} notifications vous attendent`
         : null;
+    const showHero = composerMode === "voice";
     return (
       <motion.main className={styles.presence} variants={blockList} initial="hidden" animate="shown">
-        {menuB ? (
+        <motion.p variants={blockItem} className="eyebrow">
+          {hello} · {dateLabel}
+        </motion.p>
+        {showHero ? (
           <motion.div variants={blockItem} className={styles.orb}>
             <button
               type="button"
               className={styles.presenceMic}
-              aria-label="Toucher pour parler, glisser ou appui long pour le menu"
-              {...presenceRadial}
+              aria-label={
+                menuB
+                  ? "Toucher pour parler, glisser ou appui long pour le menu"
+                  : "Toucher pour parler"
+              }
+              {...(menuB
+                ? presenceRadial
+                : { onClick: () => composerRef.current?.listen() })}
             >
-              <Elephant size={88} state="idle" decorative mic="badge" />
+              <Elephant size={96} state="idle" decorative mic="badge" />
             </button>
+            <p className={styles.presenceHint}>Toucher pour parler</p>
           </motion.div>
-        ) : (
-          <motion.div variants={blockItem} className={styles.orb}>
-            <Elephant size={96} state="idle" />
-          </motion.div>
-        )}
-        <motion.p variants={blockItem} className="eyebrow">
-          {hello} · {dateLabel}
-        </motion.p>
+        ) : null}
         <motion.div variants={blockItem} className={styles.composerDock}>
           {composer}
         </motion.div>

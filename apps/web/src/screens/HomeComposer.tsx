@@ -22,17 +22,19 @@ type Props = {
   /** Ouvre le mode texte dès le montage (bouton composer de la barre). */
   forceOpen?: boolean;
   onHandled?: () => void;
-  /** Accueil C + menu B : l'orbe de présence porte la voix ; pas de second micro. */
+  /** Accueil C : l'orbe héros porte la voix ; pas de second micro. */
   hideVoiceOrb?: boolean;
   /** Signale une demande non reconnue (pour mettre en avant les jetons de l'accueil). */
   onUnknownChange?: (unknown: boolean) => void;
+  /** Accueil C : synchronise le mode (cacher le héros pendant écoute / texte). */
+  onModeChange?: (mode: "voice" | "listening" | "text") => void;
 };
 
 /**
  * Composer de l'accueil : aiguillage via `routeUtterance`, sinon phrase d'Éléa au-dessus.
  */
 export const HomeComposer = forwardRef<HomeComposerHandle, Props>(function HomeComposer(
-  { forceOpen, onHandled, hideVoiceOrb, onUnknownChange },
+  { forceOpen, onHandled, hideVoiceOrb, onUnknownChange, onModeChange },
   ref,
 ) {
   const navigate = useNavigate();
@@ -44,12 +46,20 @@ export const HomeComposer = forwardRef<HomeComposerHandle, Props>(function HomeC
   const start = usePlayer((s) => s.start);
   const aboutTitle = useComposerContext((s) => s.aboutTitle);
   const clearAbout = useComposerContext((s) => s.clear);
-  const [mode, setMode] = useState<"voice" | "listening" | "text">(forceOpen ? "text" : "voice");
+  const [mode, setModeState] = useState<"voice" | "listening" | "text">(forceOpen ? "text" : "voice");
   const [draft, setDraft] = useState("");
   const [unknown, setUnknown] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const speech = useSimulatedSpeech(FALLBACK_SIMULATED);
   const startSpeech = speech.start;
+
+  const setMode = useCallback(
+    (next: "voice" | "listening" | "text") => {
+      setModeState(next);
+      onModeChange?.(next);
+    },
+    [onModeChange],
+  );
 
   const setUnknownState = useCallback(
     (value: boolean) => {
@@ -62,7 +72,7 @@ export const HomeComposer = forwardRef<HomeComposerHandle, Props>(function HomeC
   const listen = useCallback(() => {
     setMode("listening");
     startSpeech();
-  }, [startSpeech]);
+  }, [setMode, startSpeech]);
 
   useImperativeHandle(ref, () => ({ listen }), [listen]);
 
@@ -79,7 +89,7 @@ export const HomeComposer = forwardRef<HomeComposerHandle, Props>(function HomeC
       onHandled?.();
       window.setTimeout(() => inputRef.current?.focus(), 40);
     }
-  }, [forceOpen, location.state, onHandled]);
+  }, [forceOpen, location.state, onHandled, setMode]);
 
   function launch(scenarioId: string, utterance?: string) {
     stop();
